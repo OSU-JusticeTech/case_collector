@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Eviction Monitor</title>
+    <title>Eviction Data Response Network at Ohio State University</title>
 
     <!-- Pico CSS
     <link
@@ -31,15 +31,267 @@
 <header class="report-header">
     <div class="container">
         <p class="eyebrow">FRANKLIN COUNTY, OHIO</p>
-        <h1>Eviction Monitor</h1>
+        <h1>Eviction Data Response Network at the Ohio State University</h1>
         <p>
-            Tracking eviction filings, court proceedings,
-            and housing instability.
+            <p>
+            <div>
+            Welcome to the Eviction Data Response Network at the Ohio State University. 
+            <div>
+            <p>
+            <p>
+            <div>
+             Evictions represent a critical social and economic crisis across the United States, highlighting a significant
+             gap in affordable housing and a steady rise in housing instability. Central Ohio, and specifically Franklin County, 
+             has been hit particularly hard; in 2016, the city of Columbus recorded more total evictions than Chicago. By the end of 
+             2024, 25,329 evictions had been filed in the county—nearly 2 filings for every 100 residents. Despite the scale of 
+             this crisis, eviction data is often fragmented and difficult to access, leaving a major gap in local, up-to-date 
+             numbers and a lack of comprehensive visualization tools.
+            <div>
+            <p>
+            <p>
+            <div>
+             To bridge these gaps, the Center for Urban and Regional Analysis (CURA), in collaboration with JusticeTech at 
+             The Ohio State University, is developing the Eviction Data Response Network (EDRN). This project builds upon the 
+             groundwork laid by Jeff Beihl, whose efforts in developing the Eviction Monitor provided essential visibility into 
+             the frequency and location of filings. By centralizing these data efforts, the EDRN aims to address the current 
+             lack of understanding regarding how specific policy interventions directly impact eviction rates and tenant outcomes.
+            <div>
+            <p>
+            <p>
+            <div>
+            This work is based on a community service project started by Jeff Beihl of Beihl Consulting. That work
+            can be accessed here:  <a href="https://www.evictionmonitor.org/">Eviction Monitor</a>.
+            <div>
+            <p>
+            <p>
+            <div>
+            Please contact CURA at cura@osu.edu with any questions about the eviction data, to subscribe, or to unsubscribe from updates. 
+            Learn more about the work of CURA ( <a href="https://cura.osu.edu/">CURA</a> ) and JusticeTech ( <a href="https://moritzlaw.osu.edu/faculty-research/justicetech-program">JusticeTech</a> ). 
+            <div>
+            <p>
         </p>
     </div>
 </header>
 
 <main class="container">
+
+    <!-- Introduction -->
+    <section class="report-section">
+        <h2>Understanding the Eviction Process </h2>
+        <p>
+            <div>
+            This website focuses on data from Franklin County Clerk of Court and on the eviction process in the county. An 
+            overview of the eviction process in Franklin County is provided as well as an explanation of terms. 
+            <div>
+            <p>
+            <p>
+            <div>
+            This work captures legal evictions that are filed through the court system and does not capture illegal evictions. 
+            It should be noted that a landlord cannot turn off utilities, change locks, or remove furniture without a court order. 
+            <div>
+            <p>
+            <p>
+            <div>
+            Evictions can have far reaching consequences for those who receive even a filing.  
+            Common reasons for people receiving an eviction filing:
+                <ul>
+                <li>Nonpayment of rent </li>
+                <li>Violation of lease terms </li>
+                <li>Failure to move out after a legal termination </li>
+                <li>Criminal activity at property </li>
+            </ul>
+            <div>
+            <div>
+                <div style="max-width: 700px;">
+                <aside style="float: right; width: 240px; margin: 0 0 12px 20px; padding: 14px; background-color: #f4f6f8; border-left: 4px solid #ba0c2f; border-radius: 4px; font-size: 0.95em;">
+                    <strong style="display: block; margin-bottom: 4px; color: #ba0c2f;">What is Escrow?</strong>
+                    Escrow is a process of holding money or other assets (in this case rent) with a neutral third party until all conditions or agreements have been met.
+                </aside>
+
+                <p style="margin-top: 0;">
+                    The primary reason is nonpayment of rent. Sometimes tenants withhold rent when a landlord is unresponsive to health 
+                    and safety issues. This can be used by the landlord as a nonpayment of rent if not done through the proper channels. 
+                    A tenant may have the ability to obtain a court order to require repairs be made and hold their rent payments in escrow.
+                </p>
+                </div>
+        </p>
+        <section class="rights-responsibilities">
+            <b>Tenant Rights and Responsibilities</b>
+        </section>
+
+            <div class="two-column">
+                <p>
+                <p>
+                <div>
+                    <b>Your Rights</b>
+                    <ul>
+                        <li>File complaints regarding housing code violations.</li>
+                        <li>Be protected from landlord retaliation.</li>
+                        <li>Organize with other tenants.</li>
+                        <li>Reasonable privacy and advance notice before landlord entry.</li>
+                        <li>Know the identity of the property owner or their agent.</li>
+                        <li>Request necessary repairs.</li>
+                        <li>Use rent escrow and legal remedies when conditions warrant.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <b>Your Responsibilities</b>
+                    <ul>
+                        <li>Maintain a safe and sanitary residence.</li>
+                        <li>Allow lawful access for inspections and repairs.</li>
+                        <li>Properly use plumbing and electrical fixtures.</li>
+                        <li>Follow health and safety codes.</li>
+                        <li>Respect neighbors and avoid disturbances.</li>
+                        <li>Maintain appliances and report needed repairs.</li>
+                        <li>Avoid damage to property.</li>
+                        <li>Prevent illegal drug activity on the premises.</li>
+                    </ul>
+                </div>
+            </div>
+
+    <p class="source">
+        Source:
+        <a href="https://www.supremecourt.ohio.gov/courts/services-to-courts/court-services/access-to-justice-resources/are-you-facing-eviction">
+            Supreme Court of Ohio – Are You Facing Eviction?
+        </a>
+    </p>
+        <div class="statistics">
+            <div>
+                <span id="total-filings">—</span>
+                <small>Total filings</small>
+            </div>
+
+            <div>
+                <span id="total-writs">—</span>
+                <small>Writs issued</small>
+            </div>
+
+            <div>
+                <span id="total-setouts">—</span>
+                <small>Completed setouts</small>
+            </div>
+        </div>
+    </section>
+    <section>
+    </div>
+       <h2>Eviction Process in Franklin County, Ohio</h2>
+        <p>
+            <p>
+            <div>
+            Below is an interactive diagram of the eviction process in Franklin County, Ohio. Click on a rectangle to learn more about the process, rights, protections, timelines, and outcomes. 
+            <div>
+            <p>
+            <p>
+            <div>
+
+            </a>
+            </div>
+            <p>
+            <p>
+            <div>
+
+    <div class="eviction-layout">
+    
+<section class="eviction-process-section">
+
+    <div class="eviction-layout">
+
+        <div class="diagram-container">
+
+            <pre class="mermaid">
+                flowchart TD
+
+                A["Notice to Leave Premises<br/>Typically 3 Days"]
+
+                --> B["Eviction Complaint Filed"]
+
+                --> C["Court Hearing"]
+
+                PT["Pay-to-Stay Protections"]
+                SP["Subsidized Housing Protections"]
+
+                PT -.-> C
+                SP -.-> C
+
+                C --> D{Hearing Outcome}
+
+                D --> E["Dismissed"]
+
+                D --> F["Agreed Judgment"]
+
+                D --> G["Default Judgment"]
+
+                D --> H["Continuance"]
+
+                H -.-> C
+
+                G --> I["Red Tag/Writ of Restitution"]
+
+                I --> J{Tenant Leaves?}
+
+                J -->|Yes| K["Case Closed"]
+
+                J -->|No| L["Set Out"]
+
+                L --> M["Bailiff Removal"]
+
+                click A call showDetails("Notice")
+                click B call showDetails("Filing")
+                click C call showDetails("Hearing")
+                click E call showDetails("Dismissal")
+                click F call showDetails("Agreement")
+                click G call showDetails("Default")
+                click H call showDetails("Continuance")
+                click I call showDetails("RedTag")
+                click K call showDetails("Closed")
+                click L call showDetails("SetOut")
+                click M call showDetails("Removal")
+                click PT call showDetails("PayToStay")
+                click SP call showDetails("Subsidized")
+
+                classDef scarlet fill:#BA0C2F,color:#ffffff,stroke:#70071C,stroke-width:2px;
+                classDef scarletDark fill:#70071C,color:#ffffff,stroke:#4A0513,stroke-width:2px;
+                classDef gray fill:#A7B1B7,color:#212325,stroke:#646A6E,stroke-width:2px;
+                classDef grayDark fill:#646A6E,color:#ffffff,stroke:#212325,stroke-width:2px;
+                classDef protection fill:#ffffff,color:#BA0C2F,stroke:#BA0C2F,stroke-width:2px;
+                classDef continuance fill:#ffffff,color:#212325,stroke:#646A6E,stroke-width:2px;
+
+                class A scarlet;
+                class B,C grayDark;
+                class D,J scarletDark;
+
+                class E,F,K gray;
+                class G,I,L,M scarlet;
+
+                class PT,SP protection;
+
+                class H continuance
+            </pre>
+
+        </div>
+
+        <aside id="detail-panel">
+
+            <h3>Details</h3>
+
+            <p>
+                Select a rectangle in the diagram to learn more about the
+                process, rights, protections, timelines, and outcomes.
+            </p>
+
+        </aside>
+
+    </div>
+            Sources:
+                <ul>
+                <li><a href="https://cohhio.org/support/tenant-rights/eviction"> COHHIO's Eviction Overview </a> </li>
+                <li><a href="https://www.ohiolegalhelp.org/eviction-timeline"> Ohio Legal Help's Eviction timeline in Ohio </a> </li>
+                <li><a href="https://www.franklincountymunicourt.org/Courts/Eviction-Court/Filing-an-Eviction-What-You-Need-to-Know"> Franklin County Municipal Court's Filing an Eviction - What You Need to Know </a> </li>
+                </ul>
+</section>
+
+</div>
 
     <!-- Introduction --
     <section class="report-section">
@@ -172,7 +424,10 @@
     <!-- Writs and setouts -->
     <section class="report-section">
         <h2>Rolling 12-Month Eviction Trends</h2>
-
+        <p> A 12‑month rolling average is included to smooth short‑term volatility and highlight long‑term trends.
+            The month is along the x-axis, with the number of filings shown on the y-axis. 
+            Use the slider tool along the bottom to explore different time periods.
+        </p>            
         <p id="trend-label">
 
         </p>
@@ -186,9 +441,131 @@
 
 <footer class="container">
     <hr>
-    <small>Eviction Monitor · Franklin County, Ohio</small>
+    <small>Eviction Data Response Network at the Ohio State University · Franklin County, Ohio</small>
 </footer>
 
+<script>
+
+const details = {
+
+Notice: `
+<h2>Notice to Leave the Premises</h2>
+<ul>
+<li>Notice to Leave the Premises given to the tenant. In Ohio this notice must contain the language, "You are being asked to leave the premises.  If you do not leave, an eviction action may be initiated against you.  If you are in doubt regarding your legal rights and obligations as a tenant, it is recommended that you seek legal assistance. "</li>
+<li>Usually a 3-day notice in Ohio.</li>
+<li>Must contain statutory language required by Ohio law.</li>
+<li>Some subsidized housing programs require longer notice periods.</li>
+</ul>
+`,
+
+Filing: `
+<h2>Complaint Filed</h2>
+In Franklin County, Ohio:
+<ul>
+<li>Filed by the property owner or attorney.</li>
+<li>Requires a copy of the lease.</li>
+<li>Requires a copy of the Notice to Leave Premises.</li>
+<li>Typical filing costs range from $123-$160.</li>
+</ul>
+`,
+
+"PayToStay": `
+<h2>Pay to Stay</h2>
+<ul>
+<li>Tenant must pay the full amount owed to remain in the property.</li>
+<li>May include additional fees or penalties.</li>
+<li>The following cities/municipalities have specific protections: City of Columbus, City of Reynoldsburg, City of Grandview Heights, City of Gahanna, and City of Worthington </li>
+</ul>
+`,
+
+"Subsidized": `
+<h2>Subsidized Housing Protections</h2>
+<ul>
+<li>Must be a "good cause". This includes a serious or many minor lease violations and criminal or illegal activity. </li>
+<li>Additional noticing periods</li>
+</ul>
+`,
+
+
+Hearing: `
+<h2>Court Hearing</h2>
+<ul>
+<li>Tenant receives a court summons.</li>
+<li>Mediation may be available.</li>
+<li>The judge hears evidence from both parties.</li>
+<li>Several outcomes are possible.</li>
+</ul>
+`,
+
+
+Dismissal: `
+<h2>Dismissal</h2>
+<p>The eviction is not granted and the case is closed.</p>
+`,
+
+Agreement: `
+<h2>Agreed Judgment</h2>
+<p>The landlord and tenant reach an agreement that becomes part of the court record.</p>
+`,
+
+Default: `
+<h2>Default Judgment</h2>
+<ul>
+<li>Judgment awarded to the landlord.</li>
+<li>Often occurs when the tenant does not appear.</li>
+<li>May lead to a Red Tag.</li>
+</ul>
+`,
+
+Continuance: `
+<h2>Continuance</h2>
+<ul>
+<li>Hearing is delayed.</li>
+<li>Allows additional time for legal assistance or negotiation.</li>
+<li>Typically a week</li>
+</ul>
+`,
+
+"RedTag": `
+<h2>Red Tag / Writ of Restitution</h2>
+<ul>
+<li>Issued after landlord wins possession.</li>
+<li>Tenant generally has 5 days to leave.</li>
+<li>Approximate fee: $35.</li>
+<li>"Red Tag" affixed to the property.</li>
+</ul>
+`,
+
+"SetOut": `
+<h2>Set Out</h2>
+<ul>
+<li>Occurs after the Red Tag period expires.</li>
+<li>Bailiff supervises removal of belongings.</li>
+<li>Approximate fee: $45.</li>
+</ul>
+`,
+
+Removal: `
+<h2>Bailiff Removal</h2>
+<p>Bailiff supervises the physical removal of property. Moving costs incured by landlord.</p>
+`,
+
+Closed: `
+<h2>Case Closed</h2>
+<p>Tenant vacated prior to the set out process.</p>
+`
+
+};
+
+window.showDetails = function(step){
+
+    document.getElementById("detail-panel").innerHTML =
+        details[step] ||
+        "<h2>Information</h2><p>No information available.</p>";
+
+};
+
+</script>
 
 <!-- Libraries -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -208,6 +585,15 @@
 <script src="/static/cases/js/geo.js"></script>
 <script src="/static/cases/js/zips.js"></script>
 <script src="/static/cases/js/zip-map.js"></script>
+
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: 'loose'
+});
+</script>
 
 
 <script>
