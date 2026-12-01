@@ -1,7 +1,7 @@
 const chartColors = {
-    primary: "#2563EB",
-    secondary: "#94A3B8",
-    text: "#334155",
+    primary: "#ba0c2f",
+    secondary: "#a7b1b7",
+    text: "#000000",
     grid: "#E2E8F0",
     background: "#FFFFFF"
 };
@@ -24,7 +24,7 @@ let dailyEventsPromise = null;
 
 function loadDailyEvents() {
     if (!dailyEventsPromise) {
-        dailyEventsPromise = fetch("/api/daily-events/")
+        dailyEventsPromise = fetch("https://as-cura-server.asc.ohio-state.edu/api/daily-events/")
             .then(response => {
                 if (!response.ok) {
                     throw new Error(`API request failed: ${response.status}`);
@@ -304,13 +304,13 @@ async function createCasesFiledChart() {
         .slice(0, 9);
 
     const yearColors = [
-        "#2563EB",
-        "#3B82F6",
-        "#60A5FA",
-        "#93C5FD",
-        "#A5B4FC",
-        "#CBD5E1",
-        "#94A3B8"
+        "#4a0513",
+        "#70071c",
+        "#ba0c2f",
+        "#646a6e",
+        "#868e92",
+        "#cfd4d8",
+        "#f6f7f8"
     ];
 
     const datasets = years.map((year, index) => {

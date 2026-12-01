@@ -88,9 +88,9 @@
 										const count = Number(feature.properties.count) || 0;
 
 										return {
-												fillColor: "#2166ac",
+												fillColor: "#ba0c2f",
 												fillOpacity: getOpacity(count, maxCount),
-												color: "#555",
+												color: "#a7b1b7",
 												weight: 0
 										};
 								},

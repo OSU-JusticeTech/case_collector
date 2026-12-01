@@ -22,7 +22,7 @@
 
     <link
         rel="stylesheet"
-        href="/static/cases/css/style.css"
+        href="../../static/cases/css/style.css"
     >
 </head>
 
@@ -67,15 +67,11 @@
             <div>
             Please contact CURA at cura@osu.edu with any questions about the eviction data, to subscribe, or to unsubscribe from updates. 
             Learn more about the work of CURA ( <a href="https://cura.osu.edu/">CURA</a> ) and JusticeTech ( <a href="https://moritzlaw.osu.edu/faculty-research/justicetech-program">JusticeTech</a> ). 
-            <div>
-            <p>
-        </p>
-    </div>
+            </p>
+            </div>
 </header>
 
 <main class="container">
-
-    <!-- Introduction -->
     <section class="report-section">
         <h2>Understanding the Eviction Process </h2>
         <p>
@@ -102,13 +98,13 @@
             </ul>
             <div>
             <div>
-                <div style="max-width: 700px;">
+                <div style="max-width:700px; display:flow-root;">
                 <aside style="float: right; width: 240px; margin: 0 0 12px 20px; padding: 14px; background-color: #f4f6f8; border-left: 4px solid #ba0c2f; border-radius: 4px; font-size: 0.95em;">
                     <strong style="display: block; margin-bottom: 4px; color: #ba0c2f;">What is Escrow?</strong>
                     Escrow is a process of holding money or other assets (in this case rent) with a neutral third party until all conditions or agreements have been met.
                 </aside>
 
-                <p style="margin-top: 0;">
+                <p style="margin-top: 0; overflow: hidden;">
                     The primary reason is nonpayment of rent. Sometimes tenants withhold rent when a landlord is unresponsive to health 
                     and safety issues. This can be used by the landlord as a nonpayment of rent if not done through the proper channels. 
                     A tenant may have the ability to obtain a court order to require repairs be made and hold their rent payments in escrow.
@@ -183,16 +179,17 @@
             <div>
             <p>
             <p>
-            <div>
-
-            </a>
-            </div>
-            <p>
-            <p>
-            <div>
 
     <div class="eviction-layout">
-    
+ <script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  themeVariables: {
+    fontFamily: '"BuckeyeSans2", Arial, sans-serif'
+  }
+});
+</script>  
 <section class="eviction-process-section">
 
     <div class="eviction-layout">
@@ -292,8 +289,8 @@
 </section>
 
 </div>
-
-    <!-- Introduction --
+<section>
+    <!-- Introduction -->
     <section class="report-section">
         <h2>Understanding eviction activity</h2>
         <p>
@@ -317,7 +314,7 @@
                 <small>Completed setouts</small>
             </div>
         </div>
-    </section>-->
+    </section>
 
 
     <!-- Historical activity -->
@@ -581,10 +578,10 @@ window.showDetails = function(step){
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.2.0/dist/chartjs-plugin-zoom.min.js"></script>
 
 <!-- Application -->
-<script src="/static/cases/js/file-charts.js"></script>
-<script src="/static/cases/js/geo.js"></script>
-<script src="/static/cases/js/zips.js"></script>
-<script src="/static/cases/js/zip-map.js"></script>
+<script src="../../static/cases/js/file-charts.js"></script>
+<script src="../../static/cases/js/geo.js"></script>
+<script src="../../static/cases/js/zips.js"></script>
+<script src="../../static/cases/js/zip-map.js"></script>
 
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';

@@ -1,6 +1,6 @@
 const ZIP_GEOJSON_URL = "/static/cases/ZipCodes_FC.geojson";
-const ZIP_COLORS = ["#deebf7", "#9ecae1", "#6baed6", "#3182bd", "#08519c"];
-const ZIP_NO_CASES_COLOR = "#f1f5f9";
+const ZIP_COLORS = ["#dfe3e5", "#a7b1b7", "#ba0c2f", "#70071c", "#4a0513"];
+const ZIP_NO_CASES_COLOR = "#ffffff";
 
 let zipMap;
 let zipGeoJson;
@@ -93,7 +93,7 @@ function renderZipMap() {
             return {
                 fillColor: colorIndex < 0 ? ZIP_NO_CASES_COLOR : ZIP_COLORS[colorIndex],
                 fillOpacity: 0.8,
-                color: "#475569",
+                color: "#ba0c2f",
                 weight: 1
             };
         },

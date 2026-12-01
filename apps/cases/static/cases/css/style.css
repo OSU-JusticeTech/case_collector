@@ -1,9 +1,10 @@
+@import url("https://assets.bux.osu.edu/bux-webfonts2/bux-webfonts2.css");
 
 :root {
     --report-width: 1100px;
-    --report-blue: #ba0c2f;
-    --report-dark: #4a0513;
-    --report-muted: #bfc6cb;
+    --report-red: #ba0c2f;
+    --report-dark: #000000;
+    --report-muted: #000000;
 }
 
 * {
@@ -13,7 +14,7 @@
 body {
     background: #eff1f2;
     color: var(--report-dark);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "BuckeyeSerif", Helvetica, sans-serif;
     margin: 0;
 }
 
@@ -37,7 +38,7 @@ body {
 }
 
 .eyebrow {
-    color: var(--report-blue);
+    color: var(--report-red);
     font-size: 0.8rem;
     letter-spacing: 0.12em;
     font-weight: bold;
@@ -48,7 +49,7 @@ body {
 .report-section {
     padding: 2rem 0 4rem;
     margin-bottom: 2rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #eff1f2;
 }
 
 .report-section h2 {
@@ -70,7 +71,7 @@ body {
     gap: 0.75rem;
     padding: 1rem 1.25rem;
     margin: 1.5rem 0 2rem;
-    background: #f1f4f6;
+    background: #eff1f2;
     border: 1px solid #e5e7eb;
     border-radius: 6px;
 }
@@ -94,7 +95,7 @@ body {
     font-weight: 600;
     color: var(--report-dark);
 
-    background-color: #fff;
+    background-color: #eff1f2;
     border: 1px solid #cbd5e1;
     border-radius: 5px;
 
@@ -107,13 +108,13 @@ body {
 }
 
 .toolbar select:hover {
-    border-color: var(--report-blue);
+    border-color: var(--report-red);
 }
 
 .toolbar select:focus {
     outline: none;
-    border-color: var(--report-blue);
-    box-shadow: 0 0 0 3px rgba(36, 91, 133, 0.15);
+    border-color: var(--report-red);
+    box-shadow: 0 0 0 3px rgba(47, 4, 4, 0.15);
 }
 
 .toolbar select:disabled {
@@ -127,7 +128,7 @@ body {
 }
 
 #status.loading {
-    color: var(--report-blue);
+    color: var(--report-red);
 }
 
 /* ANNUAL TABLE GRID */
@@ -144,7 +145,7 @@ body {
 }
 
 .year-column h3 {
-    color: var(--report-blue);
+    color: var(--report-red);
     font-size: 1.3rem;
     margin-bottom: 0.75rem;
 }
@@ -155,7 +156,7 @@ body {
     width: 100%;
     overflow-x: auto;
     margin-top: 1.5rem;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #eff1f2;
     border-radius: 6px;
 }
 
@@ -177,7 +178,7 @@ table {
 }
 
 thead {
-    background: #f1f4f6;
+    background: #eff1f2;
     color: var(--report-dark);
 }
 
@@ -194,7 +195,7 @@ th {
 }
 
 tbody tr:hover {
-    background: #f8fafc;
+    background: #eff1f2;
 }
 
 tbody tr:last-child td {
@@ -227,7 +228,7 @@ tbody tr:last-child td {
 /* CASE COUNTS */
 
 .case-count {
-    color: var(--report-blue);
+    color: var(--report-red);
     font-weight: 700;
 }
 
@@ -250,7 +251,7 @@ tbody tr:last-child td {
 .statistics span {
     font-size: 2rem;
     font-weight: 700;
-    color: var(--report-blue);
+    color: var(--report-red);
 }
 
 .statistics small {
@@ -287,7 +288,7 @@ tbody tr:last-child td {
 
 .zip-map-legend {
     padding: 0.65rem 0.8rem;
-    background: #fff;
+    background: #eff1f2;
     border: 1px solid #cbd5e1;
     border-radius: 5px;
     color: var(--report-dark);
@@ -304,15 +305,15 @@ tbody tr:last-child td {
 .zip-map-legend .zero-swatch {
     width: 14px;
     height: 14px;
-    background: #f1f5f9;
-    border: 1px solid #475569;
+    background: #eff1f2;
+    border: 1px solid #694747;
 }
 
 .zip-map-legend .color-scale {
     width: 150px;
     height: 12px;
     margin: 0.4rem 0 0.2rem 1.15rem;
-    background: linear-gradient(to right, #deebf7, #ba0c2f);
+    background: linear-gradient(to right, #eff1f2, #ba0c2f);
 }
 
 .zip-map-legend .scale-labels {
@@ -422,13 +423,25 @@ footer {
     background: #70071c;
 }
 
-.eviction-layout{
-    display:grid;
-    grid-template-columns:2fr 1fr;
-    gap:2rem;
-    margin:2rem auto;
-    max-width:1600px;
+.eviction-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 }
+
+.diagram-container {
+    width: 100%;
+}
+
+#detail-panel {
+    width: 100%;
+    padding: 1.5rem;
+    border-top: 6px solid #BA0C2F;
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
 
 .diagram-container{
     background:white;
