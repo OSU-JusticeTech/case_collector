@@ -1,4 +1,4 @@
-const ZIP_GEOJSON_URL = "/static/cases/ZipCodes_FC.geojson";
+const ZIP_GEOJSON_URL = "../../static/cases/ZipCodes_FC.geojson";
 const ZIP_COLORS = ["#dfe3e5", "#a7b1b7", "#ba0c2f", "#70071c", "#4a0513"];
 const ZIP_NO_CASES_COLOR = "#ffffff";
 

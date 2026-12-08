@@ -1,6 +1,6 @@
 
     // API endpoint returning the available years
-    const YEARS_URL = "/api/hexgrids/";
+    const YEARS_URL = "https://as-cura-server.asc.ohio-state.edu/api/hexgrids/";
 
     // Initialize map
     const map = L.map("hex-map").setView([40.08, -82.73], 11);
