@@ -294,13 +294,13 @@ function renderMonthlyChart(zipCode, history) {
             datasets: [{
                 label: `ZIP ${zipCode} - Monthly Cases`,
                 data: values,
-                borderColor: "#245b85",
-                backgroundColor: "rgba(36, 91, 133, 0.10)",
+                borderColor: "#ba0c2f",
+                backgroundColor: "rgba(186, 12, 47, 0.10)",
                 borderWidth: 2,
                 pointRadius: 1.5,
                 pointHoverRadius: 5,
                 fill: true,
-                tension: 0.2
+                tension: 0.4
             }]
         },
 

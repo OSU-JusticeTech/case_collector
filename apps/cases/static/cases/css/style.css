@@ -1,7 +1,8 @@
 @import url("https://assets.bux.osu.edu/bux-webfonts2/bux-webfonts2.css");
 
 :root {
-    --report-width: 1100px;
+    --report-width: 1500px;
+    --report-text-width: 1100px;
     --report-red: #ba0c2f;
     --report-dark: #000000;
     --report-muted: #000000;
@@ -24,17 +25,21 @@ body {
     padding: 0 1rem;
 }
 
-/* HEADER */
+/* =====================================
+   SECTION SPACING
+===================================== */
 
 .report-header {
-    background: #f1f4f6;
-    padding: 5rem 1.5rem;
-    margin-bottom: 3rem;
+    padding: 40px 24px;
+    margin-bottom: 0;
 }
+
+
 
 .report-header h1 {
     font-size: clamp(2.5rem, 6vw, 4rem);
     margin-bottom: 1rem;
+    max-width: 750px;
 }
 
 .eyebrow {
@@ -47,9 +52,9 @@ body {
 /* SECTIONS */
 
 .report-section {
-    padding: 2rem 0 4rem;
-    margin-bottom: 2rem;
-    border-bottom: 1px solid #eff1f2;
+    padding: 24px;
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 .report-section h2 {
@@ -61,6 +66,114 @@ body {
     max-width: 750px;
     line-height: 1.6;
 }
+
+/* Prevent content from exceeding its container */
+.report-header,
+.report-section {
+    min-width: 0;
+}
+
+.report-header img,
+.report-section img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Keep text sections readable */
+.report-header .container,
+.report-section .container {
+    max-width: var(--report-text-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* Right-hand section navigation */
+.section-guide {
+    position: fixed;
+    right: 25px;
+    top: 160px;
+    width: 230px;
+    max-height: calc(100vh - 190px);
+    overflow-y: auto;
+
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 8px;
+    border-left: 4px solid #BA0C2F;
+
+    z-index: 1000;
+}
+
+.section-guide h3 {
+    font-size: 1rem;
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #212325;
+}
+
+.section-guide ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.section-guide li {
+    margin: 0;
+    padding: 0;
+}
+
+.section-guide a {
+    display: block;
+    padding: 7px 10px;
+    margin-bottom: 3px;
+
+    color: #444;
+    text-decoration: none;
+    font-size: 0.85rem;
+
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.section-guide a:hover {
+    color: #BA0C2F;
+    background: #ffffff;
+}
+
+.section-guide a.active {
+    color: #BA0C2F;
+    font-weight: bold;
+    background: #eff1f2;
+    border-left-color: #BA0C2F;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+.report-section,
+.eviction-process-section {
+    scroll-margin-top: 30px;
+}
+
+/* Make room for the navigation */
+@media (min-width: 1200px) {
+
+  .container {
+    padding-right: 300px;
+  }
+
+}
+
+/* Hide sidebar on smaller screens */
+@media (max-width: 1199px) {
+    .section-guide {
+        display: none;
+    }
+}
+
 
 /* TOOLBAR */
 
@@ -96,7 +209,7 @@ body {
     color: var(--report-dark);
 
     background-color: #eff1f2;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #eff1f2;
     border-radius: 5px;
 
     cursor: pointer;
@@ -130,6 +243,8 @@ body {
 #status.loading {
     color: var(--report-red);
 }
+
+
 
 /* ANNUAL TABLE GRID */
 
@@ -429,58 +544,248 @@ footer {
     gap: 1.5rem;
 }
 
+
+/* ==========================================
+   MERMAID DIAGRAM
+========================================== */
+
+.eviction-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    min-width: 0;
+}
+
 .diagram-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    background: white;
+    padding: 1rem;
+
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+
+    overflow-x: auto;
+}
+
+/* Mermaid SVG */
+.diagram-container svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Diagram container */
+.diagram-area {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Floating details panel */
+.details-sidebar {
+    position: sticky;
+    top: 20px;
+    
+    width: 320px;
+    max-width: calc(100% - 40px);
+
+    margin-left: auto;
+    margin-top: 0;
+
+    z-index: 100
+}
+
+/* Details box */
+.details-sidebar details {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    border-top: 10px solid #ba0c2f;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Collapsible header */
+.details-sidebar summary {
+    display: flex;
+    align-items: center;
+    padding: 10px 10px;
+    gap: 10px;
+}
+
+/* Hide default arrow */
+.details-sidebar summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom arrow */
+.details-sidebar summary::before {
+    content: "▶";
+    font-size: 0.8rem;
+    margin-right: 8px;
+}
+
+/* Expanded arrow */
+.details-sidebar details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* Detail panel content */
+.details-sidebar #detailPanel {
+    box-sizing: border-box;
+    padding: 20px 24px !important;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* Detail headings */
+.details-sidebar #detailPanel h2,
+.details-sidebar #detailPanel h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Detail lists */
+.details-sidebar #detailPanel ul {
+    padding-left: 24px;
+    margin-bottom: 0;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .details-sidebar {
+        top: 10px;
+        right: 10px;
+        width: min(320px, calc(100% - 20px));
+    }
+}
+
+
+.mermaid .edgeLabel {
+    font-weight: bold;
+    color: #212325;
+}
+
+.mermaid .labelBkg {
+    fill: transparent;
+}
+
+.mermaid .edgeLabel .label {
+    background: transparent;
+}
+
+@media (min-width: 1200px) {
+
+    .report-section {
+        padding-right: 300px;
+    }
+
+}
+
+.site-nav {
+    background: #eff1f2;
+    padding: 12px 24px;
+}
+
+.site-nav a {
+    color: #BA0C2F;
+    text-decoration:none;
+    margin-right: 20px;
+    font-weight: 600;
+}
+
+.site-nav a:hover {
+    text-decoration: underline;
+}
+/* =====================================
+   GLOBAL PAGE WIDTH
+===================================== */
+
+body {
+    margin: 0;
     width: 100%;
 }
 
-#detail-panel {
+/* Consistent width for main page sections */
+.report-header,
+.report-section {
     width: 100%;
-    padding: 1.5rem;
-    border-top: 6px solid #BA0C2F;
-    background: #fff;
-    border-radius: 0 0 12px 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    max-width: var(--report-width);
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
 }
 
+@media (min-width: 1200px) {
 
-.diagram-container{
-    background:white;
-    padding:1rem;
-    border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
-}
-
-#detail-panel{
-    background:white;
-    padding:1.5rem;
-    border-top:8px solid #BA0C2F;
-    border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
-
-    position:sticky;
-    top:20px;
-
-    max-height:80vh;
-    overflow-y:auto;
-}
-
-#detail-panel h2{
-    color:#BA0C2F;
-}
-
-#detail-panel ul{
-    padding-left:20px;
-}
-
-@media(max-width:900px){
-
-    .eviction-layout{
-        grid-template-columns:1fr;
+    .report-section {
+        padding-right: 300px;
     }
 
-    #detail-panel{
-        position:relative;
-        max-height:none;
-    }
+}
 
+/* ==========================================
+   RESPONSIVE CHARTS, TABLES AND MAPS
+========================================== */
+
+/* Prevent content containers from overflowing */
+.report-section,
+.diagram-container,
+.eviction-layout,
+.chart-container,
+.table-wrapper,
+.year-grid,
+.year-column {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Charts */
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.chart-container canvas,
+.report-section canvas {
+    display: block;
+    max-width: 100%;
+}
+
+/* Maps */
+#hex-map,
+#zip-map {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Tables */
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Images and embedded content */
+.report-section img,
+.report-section iframe,
+.report-section svg {
+    max-width: 100%;
+}
+
+/* Grid layouts */
+.year-grid {
+    width: 100%;
+    max-width: 100%;
 }
