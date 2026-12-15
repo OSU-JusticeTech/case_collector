@@ -163,13 +163,15 @@ class CasesPerMonthByDefendantZipViewSet(viewsets.ViewSet):
         for year, zips in sorted(years.items()):
             zip_results = []
 
-            closest_year = min(acs_years, key=lambda y: abs(y - year))
-            
-            acs_zips = RenterOccupiedZip.objects.filter(year=closest_year, zip_code__in=list(zips.keys())).values_list('zip_code', 'estimate', 'margin')
-            acs_dict = {
-                zip_code: (estimate, margin)
-                for zip_code, estimate, margin in acs_zips
-            }
+            acs_dict = {}
+            if len(acs_years):
+                closest_year = min(acs_years, key=lambda y: abs(y - year))
+
+                acs_zips = RenterOccupiedZip.objects.filter(year=closest_year, zip_code__in=list(zips.keys())).values_list('zip_code', 'estimate', 'margin')
+                acs_dict = {
+                    zip_code: (estimate, margin)
+                    for zip_code, estimate, margin in acs_zips
+                }
 
             for zip_code, months in zips.items():
                 zip_res = {
