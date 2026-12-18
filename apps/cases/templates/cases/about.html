@@ -23,14 +23,16 @@
         rel="stylesheet"
         href="../../static/cases/css/style.css"
     >
+    <link rel="stylesheet" href="../../static/cases/css/banner.css">
+    <link rel="stylesheet" href="../../static/cases/css/eviction-dispositions.css">
 </head>
 
-<body>
+<body class="has-guide">
     <nav class="site-nav">
     <a href="index.html">Home</a>
-    <a href="about.html">About The Eviction Process</a>
-    <a href="current_work.html">Current Work</a>
-    <a href="news.html">News</a>
+    <a href="about.html" aria-current="page">About The Eviction Process</a>
+    <a href="current_work.html">EDRN Products</a>
+    <a href="code.html">Access to Code</a>
     
 </nav>
 
@@ -38,61 +40,58 @@
     <h3>On this page</h3>
     <ul>
         <li><a href="#topofpage">Top of Page</a></li>
-        <li><a href="#understanding-process">Understanding the Eviction Process</a></li>
-        <li><a href="#eviction-timeline">Eviction Process in Franklin County</a></li>
-        <li><a href="#eviction-activity">Understanding Eviction Activity</a></li>
-        <li><a href="#activity-over-time">Eviction Activity Over Time</a></li>
-        <li><a href="#geographic-distribution">Geographic Distribution</a></li>
-        <li><a href="#zip-distribution">Eviction Activity by ZIP Code</a></li>
-        <li><a href="#top-zip-codes">Top 20 ZIP Codes</a></li>
-        <li><a href="#zip-history">ZIP Code History by Month</a></li>
-        <li><a href="#rolling-trends">Rolling 12-Month Trends</a></li>
+        <li><a href="#tenant-rights">Tenant Rights and Responsibilities</a></li>
+        <li><a href="#understanding-process">Eviction Process in Franklin County</a></li>
+            <li><a href="#case-dispositions">Case Dispositions</a></li>
     </ul>
 </nav>
 
+<header class="edrn-page-banner" id="topofpage">
+    <div class="container">
+        <p class="eyebrow">EDRN AT OHIO STATE UNIVERSITY</p>
+        <h1>Understanding the Eviction Process</h1>
+        <p class="edrn-banner-description">
+            This website focuses on data from Franklin County Clerk of Court and on the eviction process in the county.
+            An overview of the eviction process in Franklin County is provided as well as an explanation of terms.
+        </p>
+    </div>
+</header>
+
 <main class="report-header">
-    <section class="report-section" id="topofpage">
-        <h2>Understanding the Eviction Process </h2>
+
+    <section class="report-section" id="intro">
         <p>
-             This website focuses on data from Franklin County Clerk of Court and on the eviction process in the county. An 
-            overview of the eviction process in Franklin County is provided as well as an explanation of terms. 
+            This work captures legal evictions that are filed through the court system and does not capture illegal evictions.
+            It should be noted that a landlord cannot turn off utilities, change locks, or remove furniture without a court order.
         </p>
-            <p>
-            
-            This work captures legal evictions that are filed through the court system and does not capture illegal evictions. 
-            It should be noted that a landlord cannot turn off utilities, change locks, or remove furniture without a court order. 
-        </p>
-             <p>
-            Evictions can have far reaching consequences for those who receive even a filing.  
+        <p>
+            Evictions can have far reaching consequences for those who receive even a filing.
             Common reasons for people receiving an eviction filing:
-                <ul>
-                <li>Nonpayment of rent </li>
-                <li>Violation of lease terms </li>
-                <li>Failure to move out after a legal termination </li>
-                <li>Criminal activity at property </li>
-            </ul>
-            <div>
-            <div>
-                <div style="max-width:700px; display:flow-root;">
-                <aside style="float: right; width: 240px; margin: 0 0 12px 20px; padding: 14px; background-color: #f4f6f8; border-left: 4px solid #ba0c2f; border-radius: 4px; font-size: 0.95em;">
-                    <strong style="display: block; margin-bottom: 4px; color: #ba0c2f;">What is Escrow?</strong>
-                    Escrow is a process of holding money or other assets (in this case rent) with a neutral third party until all conditions or agreements have been met.
-                </aside>
-
-                <p style="margin-top: 0; overflow: hidden;">
-                    The primary reason is nonpayment of rent. Sometimes tenants withhold rent when a landlord is unresponsive to health 
-                    and safety issues. This can be used by the landlord as a nonpayment of rent if not done through the proper channels. 
-                    A tenant may have the ability to obtain a court order to require repairs be made and hold their rent payments in escrow.
-                </p>
-                </div>
         </p>
-        <section class="rights-responsibilities">
-            <b>Tenant Rights and Responsibilities</b>
-        </section>
+        <ul>
+            <li>Nonpayment of rent</li>
+            <li>Violation of lease terms</li>
+            <li>Failure to move out after a legal termination</li>
+            <li>Criminal activity at property</li>
+        </ul>
 
-            <div class="two-column">
-                <p>
-                <p>
+        <div style="max-width:1100px; display:flow-root;">
+            <aside style="float: right; width: 300px; margin: 0 0 12px 20px; padding: 14px; background-color: #ffffff; border-left: 4px solid #ba0c2f; border-radius: 4px; font-size: 0.95em;">
+                <strong style="display: block; margin-bottom: 8px; color: #ba0c2f;">What is Escrow?</strong>
+                Escrow is a process of holding money or other assets (in this case rent) with a neutral third party until all conditions or agreements have been met.
+            </aside>
+            <p style="margin-top: 0; overflow: hidden;">
+                The primary reason is nonpayment of rent. Sometimes tenants withhold rent when a landlord is unresponsive to health
+                and safety issues. This can be used by the landlord as a nonpayment of rent if not done through the proper channels.
+                A tenant may have the ability to obtain a court order to require repairs be made and hold their rent payments in escrow.
+            </p>
+        </div>
+    </section>
+
+    <section class="report-section rights-responsibilities" id="tenant-rights">
+        <h2>Tenant Rights and Responsibilities</h2>
+
+        <div class="two-column">
                 <div>
                     <b>Your Rights</b>
                     <ul>
@@ -119,137 +118,146 @@
                         <li>Prevent illegal drug activity on the premises.</li>
                     </ul>
                 </div>
-            </div>
-
-    <p class="source">
-        Source:
-        <a href="https://www.supremecourt.ohio.gov/courts/services-to-courts/court-services/access-to-justice-resources/are-you-facing-eviction">
-            Supreme Court of Ohio – Are You Facing Eviction?
-        </a>
-    </p>
-        <div class="statistics">
-            <div>
-                <span id="total-filings">—</span>
-                <small>Total filings</small>
-            </div>
-
-            <div>
-                <span id="total-writs">—</span>
-                <small>Writs issued</small>
-            </div>
-
-            <div>
-                <span id="total-setouts">—</span>
-                <small>Completed setouts</small>
-            </div>
         </div>
+
+        <p class="source">
+            Source:
+            <a href="https://www.supremecourt.ohio.gov/courts/services-to-courts/court-services/access-to-justice-resources/are-you-facing-eviction">
+                Supreme Court of Ohio – Are You Facing Eviction?
+            </a>
+        </p>
     </section>
-    <section id="eviction-timeline">
-    </div>
-       <h2>Eviction Process in Franklin County, Ohio</h2>
-        <p>
-            <p>
-            <div>
-            Below is an interactive diagram of the eviction process in Franklin County, Ohio. Click on a rectangle to learn more about the process, rights, protections, timelines, and outcomes. 
-            <div>
-            <p>
-            <p>
+
+<section class="report-section" id="understanding-process">
+
+        <h2>Understanding the Steps of the Eviction Process in Franklin County </h2>
+    <p>
+            Below is a visualization of the steps of the eviction process in Franklin County.  Click on the nodes to learn more about each step. Details for each step are provided in the sidebar to the right of the diagram.  
+            The sidebar will update with information about each step when a node is clicked.
+    </p>
+</section>
+
+<section class="eviction-process-section">
 
     <div class="eviction-layout">
-        <div class="diagram-container">
-<section class="eviction-process-section">
-    <div class="diagram-container">
-        <aside class="details-sidebar">
-            <details open>
-                <summary><h3>Details</h3></summary> 
 
-                <div id="detailPanel">
-                    Select a node to view details.
-                </div>
-            </details>
-        </aside>
+        <div class="diagram-container">
+
+
             <pre class="mermaid">
                 flowchart TD
 
-                A["Notice to Leave Premises<br/>Typically 3 Days"]
+                    A["Notice to Leave Premises<br/>Typically 3 Days"]
+                    B["Eviction Complaint Filed"]
+                    C["Court Hearing"]
 
-                --> B["Eviction Complaint Filed"]
+                    PT["Pay-to-Stay Protections"]
+                    SP["Subsidized Housing Protections"]
 
-                --> C["Court Hearing"]
+                    A --> B
+                    B --> C
 
-                PT["Pay-to-Stay Protections"]
-                SP["Subsidized Housing Protections"]
+                    PT -.-> C
+                    SP -.-> C
 
-                PT -.-> C
-                SP -.-> C
+                    C --> D{"Hearing Outcome"}
 
-                C --> D{Hearing Outcome}
+                    D --> E["Dismissed"]
+                    D --> F["Agreed Judgment"]
+                    D --> G["Default Judgment"]
+                    D --> H["Continuance"]
 
-                D --> E["Dismissed"]
+                    H -.-> C
 
-                D --> F["Agreed Judgment"]
+                    G --> I["Red Tag/Writ of Restitution"]
 
-                D --> G["Default Judgment"]
+                    I --> J{"Tenant Leaves?"}
 
-                D --> H["Continuance"]
+                    J -->|Yes| K["Case Closed"]
+                    J -->|No| L["Set Out"]
 
-                H -.-> C
+                    L --> M["Bailiff Removal"]
 
-                G --> I["Red Tag/Writ of Restitution"]
+                    click A call showDetails("Notice")
+                    click B call showDetails("Filing")
+                    click C call showDetails("Hearing")
+                    click E call showDetails("Dismissal")
+                    click F call showDetails("Agreement")
+                    click G call showDetails("Default")
+                    click H call showDetails("Continuance")
+                    click I call showDetails("RedTag")
+                    click K call showDetails("Closed")
+                    click L call showDetails("SetOut")
+                    click M call showDetails("Removal")
+                    click PT call showDetails("PayToStay")
+                    click SP call showDetails("Subsidized")
 
-                I --> J{Tenant Leaves?}
+                    classDef scarlet fill:#BA0C2F,color:#ffffff,stroke:#70071C,stroke-width:2px;
+                    classDef scarletDark fill:#70071C,color:#ffffff,stroke:#4A0513,stroke-width:2px;
+                    classDef gray fill:#A7B1B7,color:#212325,stroke:#646A6E,stroke-width:2px;
+                    classDef grayDark fill:#646A6E,color:#ffffff,stroke:#212325,stroke-width:2px;
+                    classDef protection fill:#ffffff,color:#BA0C2F,stroke:#BA0C2F,stroke-width:2px;
+                    classDef continuance fill:#ffffff,color:#212325,stroke:#646A6E,stroke-width:2px;
 
-                J -->|Yes| K["Case Closed"]
+                    class A scarlet;
+                    class B,C grayDark;
+                    class D,J scarletDark;
+                    class E,F,K gray;
+                    class G,I,L,M scarlet;
+                    class PT,SP protection;
+                    class H continuance;
+                </pre>
+            </div>
 
-                J -->|No| L["Set Out"]
+            <aside class="details-sidebar">
+                <details open>
+                    <summary>Details</summary>
 
-                L --> M["Bailiff Removal"]
-
-                click A call showDetails("Notice")
-                click B call showDetails("Filing")
-                click C call showDetails("Hearing")
-                click E call showDetails("Dismissal")
-                click F call showDetails("Agreement")
-                click G call showDetails("Default")
-                click H call showDetails("Continuance")
-                click I call showDetails("RedTag")
-                click K call showDetails("Closed")
-                click L call showDetails("SetOut")
-                click M call showDetails("Removal")
-                click PT call showDetails("PayToStay")
-                click SP call showDetails("Subsidized")
-
-                classDef scarlet fill:#BA0C2F,color:#ffffff,stroke:#70071C,stroke-width:2px, font-weight: bold;
-                classDef scarletDark fill:#70071C,color:#ffffff,stroke:#4A0513,stroke-width:2px, font-weight: bold;
-                classDef gray fill:#A7B1B7,color:#212325,stroke:#646A6E,stroke-width:2px, font-weight: bold;
-                classDef grayDark fill:#646A6E,color:#ffffff,stroke:#212325,stroke-width:2px, font-weight: bold;
-                classDef protection fill:#ffffff,color:#BA0C2F,stroke:#BA0C2F,stroke-width:2px, font-weight: bold;
-                classDef continuance fill:#ffffff,color:#212325,stroke:#646A6E,stroke-width:2px, font-weight: bold;
-
-                class A scarlet;
-                class B,C grayDark;
-                class D,J scarletDark;
-
-                class E,F,K gray;
-                class G,I,L,M scarlet;
-
-                class PT,SP protection;
-
-                class H continuance
-            </pre>
-
-        </div>
-
-        </section>
-    </div> <!-- End of diagram-area -->
+                    <div id="detailPanel">
+                        Select a node to view details.
+                    </div>
+                </details>
+            </aside>
+               
     </div>
-            Sources:
-                <ul>
+
+</section>
+
+<section class="report-section" id="process-sources">
+    <p class="source">Sources:</p>
+    <ul>
                 <li><a href="https://cohhio.org/support/tenant-rights/eviction"> COHHIO's Eviction Overview </a> </li>
                 <li><a href="https://www.ohiolegalhelp.org/eviction-timeline"> Ohio Legal Help's Eviction timeline in Ohio </a> </li>
                 <li><a href="https://www.franklincountymunicourt.org/Courts/Eviction-Court/Filing-an-Eviction-What-You-Need-to-Know"> Franklin County Municipal Court's Filing an Eviction - What You Need to Know </a> </li>
                 </ul>
 </section>
+
+
+<section class="report-section" id="case-dispositions" data-source="../../static/cases/data/eviction-dispositions.json">
+  <h2>What happens In Eviction Cases?</h2>
+  <p>This diagram summarizes current or final disposition codes recorded by the Franklin County Clerk of Courts. Flow widths show the number of records assigned to each classification, not a sequence of court events.</p>
+  <p><strong><span id="disp-total">720,186</span></strong> disposition records in the supplied snapshot.</p>
+  <div class="disp-controls">
+    <label>Level of Detail <select id="disp-view"><option value="families">Broad classifications</option><option value="groups" selected>Clerk categories</option><option value="codes">Individual codes</option></select></label>
+    <label>Classification <select id="disp-focus"><option value="all">All classifications</option></select></label>
+    <button type="button" id="disp-reset">Reset</button>
+  </div>
+  <!-- The Sankey and detail panel share the page width outside the fixed navigation lane. -->
+    <div class="disp-layout">
+    <div class="disp-chart" id="disp-chart" tabindex="0" aria-label="Scrollable disposition Sankey diagram"></div>
+    <aside class="disp-detail" aria-live="polite" id="disp-detail"><h3>Disposition details</h3><p>Select a category or flow to see its count and interpretation.</p></aside>
+  </div>
+  <p class="disp-note"><strong>Interpretation:</strong> A judgment is not proof of physical eviction, and a dismissal does not necessarily mean a tenant remained housed. Procedural and administrative labels may not establish which party prevailed. Broad classifications are analytical groupings, not official court categories.</p>
+  <details><summary>View original disposition counts</summary><div class="disp-table-wrap"><table id="disp-table"><thead><tr><th>Clerk category</th><th>Disposition code</th><th>Count</th></tr></thead><tbody></tbody></table></div></details>
+  <p class="source">Source: Franklin County Clerk of Courts, EDRN supplied case disposition summary.</p>
+</section>
+
+</main>
+
+<footer class="container">
+    <hr>
+    <small>Eviction Data Response Network at the Ohio State University · Franklin County, Ohio</small>
+</footer>
 
 <script>
 
@@ -394,6 +402,9 @@ window.showDetails = function(step){
 <script src="../../static/cases/js/geo.js"></script>
 <script src="../../static/cases/js/zips.js"></script>
 <script src="../../static/cases/js/zip-map.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+<script src="../../static/cases/js/eviction-dispositions.js"></script>
 
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
@@ -429,7 +440,6 @@ async function initializeCharts() {
     Chart.register(ChartZoom);
 initializeCharts();
 loadReport();
-
 </script>
 </body>
 </html>

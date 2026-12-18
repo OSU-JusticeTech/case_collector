@@ -1,4 +1,3 @@
-
 const API_URL = "https://as-cura-server.asc.ohio-state.edu/api/zip-counts/";
 
 let reportData = [];
@@ -11,9 +10,7 @@ const MONTHS = [
 ];
 
 async function loadReport() {
-
     try {
-
         const response = await fetch(API_URL);
 
         if (!response.ok) {
@@ -21,34 +18,22 @@ async function loadReport() {
         }
 
         reportData = await response.json();
-
         initializeReport();
-
-
     } catch (error) {
         console.error(error);
     }
 }
 
-// Initialize report
-
 function initializeReport() {
     const currentYear = new Date().getFullYear();
 
-    // Render the three annual ranking tables
     renderTopZips(currentYear);
-
     initializeZipMap(reportData);
-
-    // Populate ZIP dropdown, sorted by total cases
     populateZipFilter();
 
     document.getElementById("zip-filter")
         .addEventListener("change", renderZipHistory);
 }
-
-
-// Get the latest three calendar years
 
 function renderTopZips(currentYear) {
     const container = document.getElementById("year-tables");
@@ -73,7 +58,6 @@ function renderTopZips(currentYear) {
 
         const heading = document.createElement("h3");
         heading.textContent = year;
-
         section.appendChild(heading);
 
         const wrapper = document.createElement("div");
@@ -136,13 +120,8 @@ function renderTopZips(currentYear) {
     });
 }
 
-
-// Populate ZIP codes
-
-
 function populateZipFilter() {
     const select = document.getElementById("zip-filter");
-
     const totals = {};
 
     reportData.forEach(yearData => {
@@ -164,16 +143,12 @@ function populateZipFilter() {
         ));
     });
 
-    // Automatically select the ZIP with the most cases
     if (sortedZips.length > 0) {
         select.value = sortedZips[0][0];
         renderZipHistory();
     }
 }
 
-
-
-// Populate available years
 function populateYearFilter() {
     const select = document.getElementById("history-year");
 
@@ -186,7 +161,6 @@ function populateYearFilter() {
     });
 }
 
-// Retrieve monthly data for a ZIP code
 function getZipMonthlyHistory(zipCode) {
     const yearMap = {};
 
@@ -207,31 +181,25 @@ function getZipMonthlyHistory(zipCode) {
     if (!years.length) return [];
 
     const history = [];
-
-    // Generate every month between the first and last year
     const currentYear = new Date().getFullYear();
+    const firstYear = Math.max(2000, years[0]);
+    const lastYear = Math.min(currentYear, years[years.length - 1]);
 
-		const firstYear = Math.max(2000, years[0]);
-		const lastYear = Math.min(currentYear, years[years.length - 1]);
+    for (let year = firstYear; year <= lastYear; year++) {
+        const months = yearMap[year] || Array(12).fill(0);
 
-		for (let year = firstYear; year <= lastYear; year++) {
-				const months = yearMap[year] || Array(12).fill(0);
-
-				for (let month = 0; month < 12; month++) {
-						history.push({
-								year,
-								month,
-								label: `${MONTHS[month]} ${year}`,
-								cases: months[month] ?? 0
-						});
-				}
-		}
+        for (let month = 0; month < 12; month++) {
+            history.push({
+                year,
+                month,
+                label: `${MONTHS[month]} ${year}`,
+                cases: months[month] ?? 0
+            });
+        }
+    }
 
     return history;
 }
-
-// Render monthly chart and statistics
-
 
 function renderZipHistory() {
     const zipCode = document.getElementById("zip-filter").value;
@@ -239,8 +207,6 @@ function renderZipHistory() {
     if (!zipCode) return;
 
     const history = getZipMonthlyHistory(zipCode);
-
-    // History is now a flat array of monthly records
     const allMonthlyValues = history.map(item =>
         Number(item.cases) || 0
     );
@@ -269,14 +235,8 @@ function renderZipHistory() {
     renderMonthlyChart(zipCode, history);
 }
 
-
-
-// Draw monthly chart
 function renderMonthlyChart(zipCode, history) {
     const ctx = document.getElementById("zip-history-chart");
-
-    document.getElementById("reset-zoom")
-    .onclick = () => historyChart.resetZoom();
 
     if (historyChart) {
         historyChart.destroy();
@@ -284,12 +244,15 @@ function renderMonthlyChart(zipCode, history) {
 
     const labels = history.map(item => item.label);
     const values = history.map(item => item.cases);
+    const firstVisibleIndex = history.findIndex(item => item.year >= 2022);
+    const startIndex = firstVisibleIndex === -1 ? 0 : firstVisibleIndex;
+    const endIndex = Math.max(0, labels.length - 1);
 
     historyChart = new Chart(ctx, {
         type: "line",
 
         data: {
-            labels: labels,
+            labels,
 
             datasets: [{
                 label: `ZIP ${zipCode} - Monthly Cases`,
@@ -314,9 +277,10 @@ function renderMonthlyChart(zipCode, history) {
             },
 
             plugins: {
-            		datalabels: {
-										display: false
-								},
+                datalabels: {
+                    display: false
+                },
+
                 title: {
                     display: true,
                     text: `Monthly Case History - ZIP ${zipCode}`
@@ -327,23 +291,31 @@ function renderMonthlyChart(zipCode, history) {
                 },
 
                 zoom: {
-										pan: {
-												enabled: true,
-												mode: "x"
-										},
-										zoom: {
-												wheel: {
-														enabled: true
-												},
-												pinch: {
-														enabled: true
-												},
-												drag: {
-														enabled: true
-												},
-												mode: "x"
-										}
-								},
+                    limits: {
+                        x: {
+                            min: 0,
+                            max: endIndex
+                        }
+                    },
+
+                    pan: {
+                        enabled: true,
+                        mode: "x"
+                    },
+
+                    zoom: {
+                        wheel: {
+                            enabled: true
+                        },
+                        pinch: {
+                            enabled: true
+                        },
+                        drag: {
+                            enabled: true
+                        },
+                        mode: "x"
+                    }
+                },
 
                 tooltip: {
                     callbacks: {
@@ -356,6 +328,8 @@ function renderMonthlyChart(zipCode, history) {
             scales: {
                 x: {
                     type: "category",
+                    min: startIndex,
+                    max: endIndex,
 
                     ticks: {
                         autoSkip: true,
@@ -385,4 +359,8 @@ function renderMonthlyChart(zipCode, history) {
             }
         }
     });
+
+    document.getElementById("reset-zoom").onclick = () => {
+        historyChart.resetZoom();
+    };
 }

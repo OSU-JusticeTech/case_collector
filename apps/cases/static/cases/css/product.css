@@ -1,0 +1,359 @@
+/* EDRN product page only. Load AFTER style.css.
+   Requires <body class="product-page"> on the page. */
+
+.product-page {
+    --scarlet: #BA0C2F;
+    --scarlet-dark: #70071C;
+    --gray-dark: #202224;
+    --gray-medium: #212325;
+    --border: #DCE0E3;
+    --container-width: var(--edrn-column);
+
+    margin: 0;
+    font-family: "BuckeyeSerif", Helvetica, sans-serif;
+    color: var(--gray-dark);
+    line-height: 1.7;
+    /* background comes from style.css (#eff1f2) so the page matches the rest of the site */
+}
+
+.product-page a {
+    color: var(--scarlet);
+}
+
+.product-page a:hover {
+    color: var(--scarlet-dark);
+}
+
+.product-page a:focus-visible {
+    outline: 3px solid var(--scarlet);
+    outline-offset: 4px;
+}
+
+.product-page .container {
+    width: min(var(--container-width), calc(100% - 48px));
+    max-width: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+
+
+/* ---------- Eyebrow (shared) ---------- */
+
+.product-page .eyebrow {
+    color: var(--scarlet);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.product-page .edrn-page-banner .eyebrow {
+    margin-bottom: 18px;
+}
+
+/* ---------- Sections ---------- */
+
+.product-page .section {
+    padding: 80px 0;
+}
+
+.product-page .section-heading {
+    margin-bottom: 45px;
+}
+
+.product-page .section-heading h2 {
+    margin: 10px 0 15px;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.product-page .section-heading p {
+    max-width: 850px;
+    font-size: 17px;
+    color: var(--gray-dark);
+}
+
+/* ---------- Product cards ---------- */
+
+.product-page .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.product-page .product-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--scarlet);
+    border-radius: 5px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.product-page .product-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+    transform: translateY(-3px);
+}
+
+.product-page .product-number {
+    margin-bottom: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--scarlet);
+}
+
+.product-page .product-card h3 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+.product-page .product-subtitle {
+    margin-bottom: 22px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--scarlet-dark);
+}
+
+.product-page .product-description {
+    margin: 0 0 20px;
+    font-size: 15px;
+    color: #202224;
+}
+
+.product-page .product-card h4 {
+    margin: 10px 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.product-page .product-card ul {
+    margin: 0 0 25px;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #454A4E;
+}
+
+.product-page .product-card li {
+    margin-bottom: 10px;
+}
+
+/* ---------- Badges ---------- */
+
+.product-page .access-badge {
+    align-self: flex-start;
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.product-page .access-restricted {
+    background: #F4E7EA;
+    color: var(--scarlet-dark);
+}
+
+.product-page .access-public {
+    background: #E5F2EA;
+    color: #17643D;
+}
+
+/* ---------- Access block + buttons ---------- */
+
+.product-page .product-access {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.product-page .access-row {
+    margin-bottom: 15px;
+}
+
+.product-page .access-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.product-page .access-value {
+    display: block;
+    margin-top: 3px;
+    font-size: 14px;
+    color: var(--gray-dark);
+}
+
+.product-page .product-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 13px 17px;
+    background: var(--scarlet);
+    color: #fff;
+    border: 1px solid var(--scarlet);
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.product-page .product-button:hover {
+    background: var(--scarlet-dark);
+    border-color: var(--scarlet-dark);
+    color: #fff;
+}
+
+.product-page .product-button.secondary {
+    background: #fff;
+    color: var(--scarlet-dark);
+}
+
+.product-page .product-button.secondary:hover {
+    background: #FDF1F4;
+    color: var(--scarlet-dark);
+}
+
+.product-page .product-note {
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--gray-dark);
+}
+
+/* ---------- Team ---------- */
+
+.product-page .team-section {
+    border-top: 1px solid var(--border);
+}
+
+.product-page .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product-page .team-card {
+    min-width: 0;
+    padding: 35px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--scarlet);
+    border-radius: 5px;
+}
+
+.product-page .team-card h3 {
+    margin: 0 0 25px;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.product-page .team-member {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+.product-page .team-member:last-child {
+    padding-bottom: 0;
+}
+
+.product-page .team-member strong {
+    display: block;
+    font-size: 17px;
+}
+
+.product-page .team-member span {
+    display: block;
+    font-size: 14px;
+    color: var(--gray-dark);
+}
+
+.product-page .team-member a {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+    .product-page .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .product-page .product-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 850px) {
+    .product-page .edrn-page-banner {
+        padding: 50px 20px;
+    }
+    .product-page .edrn-page-banner h1 {
+        font-size: clamp(2.2rem, 5vw, 3rem);
+    }
+}
+
+@media (max-width: 700px) {
+    .product-page .container {
+        width: calc(100% - 32px);
+    }
+    .product-page .section {
+        padding: 55px 0;
+    }
+    .product-page .product-grid,
+    .product-page .team-grid {
+        grid-template-columns: 1fr;
+    }
+    .product-page .product-card:last-child {
+        grid-column: auto;
+    }
+    .product-page .product-card,
+    .product-page .team-card {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 550px) {
+    .product-page .site-nav {
+        padding: 12px 16px;
+        gap: 15px;
+    }
+    .product-page .edrn-page-banner {
+        padding: 40px 16px 45px;
+    }
+    .product-page .edrn-page-banner h1 {
+        font-size: 2.2rem;
+    }
+    .product-page .edrn-banner-description {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-page .product-card {
+        transition: none;
+    }
+}
+
+.product-page .section-guide a {
+    color: #000;
+}
+
+.product-page .section-guide a:hover,
+.product-page .section-guide a.active {
+    color: #ba0c2f;
+}

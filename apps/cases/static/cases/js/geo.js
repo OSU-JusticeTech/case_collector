@@ -9,7 +9,8 @@
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
         {
             referrerPolicy: 'strict-origin-when-cross-origin',
-            attribution: "&copy; OpenStreetMap contributors"
+            attribution: "&copy; OpenStreetMap contributors",
+            opacity: 0.5
         }
     ).addTo(map);
 
@@ -85,23 +86,28 @@
             hexLayer = L.geoJSON(geojson, {
 
                 style: function(feature) {
-										const count = Number(feature.properties.count) || 0;
+                    const count = Number(feature.properties.count) || 0;
 
-										return {
-												fillColor: "#ba0c2f",
-												fillOpacity: getOpacity(count, maxCount),
-												color: "#a7b1b7",
-												weight: 0
-										};
-								},
+                    return {
+                        fillColor: "#ba0c2f",
+                        fillOpacity: 0.75
+                         * getOpacity(count, maxCount),
+                        color: "#ffffff",
+                        weight: 0.25 
+                   };
+                },
 
                 onEachFeature: function(feature, layer) {
                     const properties = feature.properties;
+                    const count = Number(properties.count) || 0;
+                    const share = totalCount > 0
+                        ? (count / totalCount * 100).toFixed(1)
+                        : "0.0";
 
                     layer.bindPopup(`
-                        <b>Count:</b> ${properties.count}<br>
-                        <b>i:</b> ${properties.i}<br>
-                        <b>j:</b> ${properties.j}
+                        <strong>${count.toLocaleString()} cases</strong><br>
+                        Share of mapped cases: ${share}%<br>
+                        Grid cell: ${properties.i}, ${properties.j}
                     `);
 
                     layer.on({
@@ -109,7 +115,7 @@
                             e.target.setStyle({
                                 weight: 2,
                                 color: "#222",
-                                fillOpacity: 0.95
+                                fillOpacity: 0.5
                             });
                         },
 

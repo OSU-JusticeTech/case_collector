@@ -25,13 +25,79 @@ body {
     padding: 0 1rem;
 }
 
-/* =====================================
-   SECTION SPACING
-===================================== */
 
-.report-header {
-    padding: 40px 24px;
-    margin-bottom: 0;
+
+/* ==========================================
+   MAIN PAGE LAYOUT
+   ========================================== */
+
+main.report-header {
+    box-sizing: border-box;
+
+    width: calc(100% - 290px);
+    max-width: none;
+
+    margin-left: 0;
+    margin-right: 290px;
+
+    padding: 24px;
+}
+
+.report-header a:link,
+.report-header a:visited {
+    color: #ba0c2f;
+}
+
+.report-header a:hover,
+.report-header a:focus-visible {
+    color: #70071c;
+}
+
+/* Introduction and all report sections */
+
+main.report-header > header,
+main.report-header > .report-section {
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin-left: 0;
+    margin-right: 0;
+
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#about-edrn ~ .report-section {
+    border-top: 1px solid #dce0e3;
+}
+
+/* Introduction content */
+
+main.report-header > header .container {
+    width: 100%;
+    max-width: 1100px;
+
+    margin-left: 0;
+    margin-right: auto;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 1199px) {
+
+    main.report-header {
+        width: 100%;
+
+        margin-left: 0;
+        margin-right: 0;
+
+        padding: 20px;
+    }
+
 }
 
 
@@ -52,6 +118,10 @@ body {
 /* SECTIONS */
 
 .report-section {
+    width: 100%;
+    max-width: var(--report-width);
+    margin-left: auto;
+    margin-right: auto;
     padding: 24px;
     margin-top: 0;
     margin-bottom: 0;
@@ -159,13 +229,7 @@ html {
 }
 
 /* Make room for the navigation */
-@media (min-width: 1200px) {
-
-  .container {
-    padding-right: 300px;
-  }
-
-}
+/* The page guide clearance is applied once to the main content below. */
 
 /* Hide sidebar on smaller screens */
 @media (max-width: 1199px) {
@@ -461,7 +525,7 @@ footer {
     }
 
     .report-section {
-        padding: 1.5rem 0 3rem;
+        padding: 1.5rem 1rem 3rem;
     }
 
     .year-grid {
@@ -538,156 +602,6 @@ footer {
     background: #70071c;
 }
 
-.eviction-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-
-/* ==========================================
-   MERMAID DIAGRAM
-========================================== */
-
-.eviction-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    width: 100%;
-    min-width: 0;
-}
-
-.diagram-container {
-    position: relative;
-
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-
-    background: white;
-    padding: 1rem;
-
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.08);
-
-    overflow-x: auto;
-}
-
-/* Mermaid SVG */
-.diagram-container svg {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-
-/* Diagram container */
-.diagram-area {
-    position: relative;
-    width: 100%;
-    min-width: 0;
-}
-
-/* Floating details panel */
-.details-sidebar {
-    position: sticky;
-    top: 20px;
-    
-    width: 320px;
-    max-width: calc(100% - 40px);
-
-    margin-left: auto;
-    margin-top: 0;
-
-    z-index: 100
-}
-
-/* Details box */
-.details-sidebar details {
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    background: #ffffff;
-    border-top: 10px solid #ba0c2f;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-/* Collapsible header */
-.details-sidebar summary {
-    display: flex;
-    align-items: center;
-    padding: 10px 10px;
-    gap: 10px;
-}
-
-/* Hide default arrow */
-.details-sidebar summary::-webkit-details-marker {
-    display: none;
-}
-
-/* Custom arrow */
-.details-sidebar summary::before {
-    content: "▶";
-    font-size: 0.8rem;
-    margin-right: 8px;
-}
-
-/* Expanded arrow */
-.details-sidebar details[open] summary::before {
-    transform: rotate(90deg);
-}
-
-/* Detail panel content */
-.details-sidebar #detailPanel {
-    box-sizing: border-box;
-    padding: 20px 24px !important;
-    max-height: 60vh;
-    overflow-y: auto;
-}
-
-/* Detail headings */
-.details-sidebar #detailPanel h2,
-.details-sidebar #detailPanel h3 {
-    margin-top: 0;
-    margin-bottom: 15px;
-}
-
-/* Detail lists */
-.details-sidebar #detailPanel ul {
-    padding-left: 24px;
-    margin-bottom: 0;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .details-sidebar {
-        top: 10px;
-        right: 10px;
-        width: min(320px, calc(100% - 20px));
-    }
-}
-
-
-.mermaid .edgeLabel {
-    font-weight: bold;
-    color: #212325;
-}
-
-.mermaid .labelBkg {
-    fill: transparent;
-}
-
-.mermaid .edgeLabel .label {
-    background: transparent;
-}
-
-@media (min-width: 1200px) {
-
-    .report-section {
-        padding-right: 300px;
-    }
-
-}
-
 .site-nav {
     background: #eff1f2;
     padding: 12px 24px;
@@ -704,40 +618,155 @@ footer {
     text-decoration: underline;
 }
 /* =====================================
-   GLOBAL PAGE WIDTH
+   GLOBAL PAGE WIDTH AND NAVIGATION CLEARANCE
 ===================================== */
-
-body {
-    margin: 0;
-    width: 100%;
-}
-
-/* Consistent width for main page sections */
-.report-header,
-.report-section {
-    width: 100%;
-    max-width: var(--report-width);
-    margin-left: auto;
-    margin-right: auto;
-    box-sizing: border-box;
-}
-
+/* Reserve a single right-hand gutter for the fixed page guide.
+   Do not also add 300px padding to nested .container elements. */
+/* Reserve a single right-side lane for the fixed 230px page guide.
+   Do not reduce the width of each nested report section a second time. */
 @media (min-width: 1200px) {
+    main.report-header {
+        width: calc(100% - 290px);
+        max-width: none;
+        margin-left: 0;
+        margin-right: 290px;
+        padding: 24px;
+    }
+    main.report-header > .report-section {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+/* Make the dispositions section use the full width of its allotted lane. */
+#case-dispositions {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    container-type: inline-size;
+}
+@media (min-width: 1200px) {
+    #case-dispositions {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+/* On screens where the floating guide is hidden, reclaim the whole page. */
+@media (max-width: 1199px) {
+    main.report-header {
+        width: 100%;
+        max-width: none;
+    }
+}
 
-    .report-section {
-        padding-right: 300px;
+
+/* =====================================
+   EVICTION DIAGRAM AND STICKY DETAILS
+   HTML: .report-section > .eviction-layout >
+   .diagram-container + .details-sidebar
+===================================== */
+.eviction-process-section {
+    overflow: visible;
+}
+
+/* A separate column keeps Details away from the diagram and page guide. */
+.eviction-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+.eviction-layout .diagram-container {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+    background: #ffffff;
+    border-top: 6px solid var(--report-red);
+    border-radius: 8px;
+    /* Horizontal scrolling is on this grid child, not an ancestor
+       of the sticky details sidebar. */
+    overflow-x: auto;
+}
+
+.eviction-layout .mermaid {
+    display: block;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+}
+
+.eviction-layout .mermaid svg {
+    display: block;
+    background: #ffffff;
+    /* Preserve legibility rather than shrinking a large flowchart. */
+    min-width: 650px;
+    max-width: none;
+    height: auto;
+}
+
+.eviction-layout .details-sidebar {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border-top: 6px solid var(--report-red);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+}
+
+.eviction-layout .details-sidebar details {
+    padding: 15px;
+}
+
+.eviction-layout .details-sidebar summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#detailPanel {
+    margin-top: 12px;
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+.mermaid .edgeLabel {
+    font-weight: bold;
+    color: #212325;
+}
+
+.mermaid .labelBkg {
+    fill: transparent;
+}
+
+.mermaid .edgeLabel .label {
+    background: transparent;
+}
+
+/* Stack the details beneath the diagram when two columns are too narrow. */
+@media (max-width: 1050px) {
+    .eviction-layout {
+        grid-template-columns: minmax(0, 1fr);
     }
 
+    .eviction-layout .details-sidebar {
+        position: static;
+    }
 }
 
-/* ==========================================
+/* =====================================
    RESPONSIVE CHARTS, TABLES AND MAPS
-========================================== */
-
-/* Prevent content containers from overflowing */
-.report-section,
-.diagram-container,
-.eviction-layout,
+===================================== */
 .chart-container,
 .table-wrapper,
 .year-grid,
@@ -746,11 +775,7 @@ body {
     min-width: 0;
 }
 
-/* Charts */
 .chart-container {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
     overflow: hidden;
 }
 
@@ -760,32 +785,19 @@ body {
     max-width: 100%;
 }
 
-/* Maps */
 #hex-map,
 #zip-map {
-    width: 100%;
     max-width: 100%;
     min-width: 0;
-    box-sizing: border-box;
 }
 
-/* Tables */
 .table-wrapper {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
 
-/* Images and embedded content */
 .report-section img,
-.report-section iframe,
-.report-section svg {
+.report-section iframe {
     max-width: 100%;
 }
 
-/* Grid layouts */
-.year-grid {
-    width: 100%;
-    max-width: 100%;
-}
+

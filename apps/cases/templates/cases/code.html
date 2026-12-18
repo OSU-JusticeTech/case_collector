@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Eviction Data Response Network at Ohio State University</title>
+
+    <!-- Pico CSS --
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    -->
+
+    <!-- Leaflet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../../static/cases/css/style.css"
+    >
+    <link rel="stylesheet" href="../../static/cases/css/banner.css">
+    <link rel="stylesheet" href="../../static/cases/css/eviction-dispositions.css">
+</head>
+
+<body class="has-guide">
+    <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About The Eviction Process</a>
+    <a href="current_work.html">EDRN Products</a>
+    <a href="code.html" aria-current="page">Access to Code</a>
+</nav>
+
+<nav class="section-guide" aria-label="Page sections">
+    <h3>On this page</h3>
+    <ul>
+        <li><a href="#repository">Repository access</a></li>
+        <li><a href="#scraper">Data scraper</a></li>
+        <li><a href="#website">Website backend</a></li>
+        <li><a href="#getting-started">Getting the code</a></li>
+    </ul>
+</nav>
+
+<header class="edrn-page-banner" id="topofpage">
+    <div class="container">
+        <p class="eyebrow">EDRN AT OHIO STATE UNIVERSITY</p>
+        <h1>Access to the Code</h1>
+        <p class="edrn-banner-description">
+            The data scraper and the Eviction Data Response Network website are maintained in the
+            same public GitHub repository. Browse the source online or download a copy to explore it.
+        </p>
+    </div>
+</header>
+
+<main class="report-header">
+    <section class="report-section" id="repository">
+        <h2>Repository access</h2>
+        <p>
+            The project source code is available in the
+            <a href="https://github.com/OSU-JusticeTech/case_collector" target="_blank" rel="noopener noreferrer">
+                OSU-JusticeTech/case_collector GitHub repository
+            </a>.
+            The repository includes the Django website, scraper modules, deployment configuration,
+            and project documentation.
+        </p>
+        <ul>
+            <li>
+                <a href="https://github.com/OSU-JusticeTech/case_collector#readme" target="_blank" rel="noopener noreferrer">
+                    Read the project README
+                </a>
+                for an overview and developer/deployment documentation.
+            </li>
+            <li>
+                <a href="https://github.com/OSU-JusticeTech/case_collector/tree/main/apps" target="_blank" rel="noopener noreferrer">
+                    Browse the application source folders
+                </a>
+                on GitHub.
+            </li>
+        </ul>
+    </section>
+
+    <section class="report-section" id="scraper">
+        <h2>Data scraper backend</h2>
+        <p>
+            Scrapers are implemented as Django applications and management commands. These are useful
+            starting points for understanding how records are collected and processed:
+        </p>
+        <ul>
+            <li>
+                <a href="https://github.com/OSU-JusticeTech/case_collector/tree/main/apps/fcmcclerk" target="_blank" rel="noopener noreferrer">
+                    Franklin County Municipal Court scraper
+                </a>:
+                <a href="https://github.com/OSU-JusticeTech/case_collector/blob/main/apps/fcmcclerk/tasks.py" target="_blank" rel="noopener noreferrer">scraping and parsing tasks</a>,
+                <a href="https://github.com/OSU-JusticeTech/case_collector/blob/main/apps/fcmcclerk/parser.py" target="_blank" rel="noopener noreferrer">page parser</a>,
+                and the
+                <a href="https://github.com/OSU-JusticeTech/case_collector/blob/main/apps/fcmcclerk/management/commands/fcmcclerk.py" target="_blank" rel="noopener noreferrer">fcmcclerk management command</a>.
+            </li>
+            <li>
+                <a href="https://github.com/OSU-JusticeTech/case_collector/tree/main/apps/nextgen" target="_blank" rel="noopener noreferrer">
+                    NextGen document scraper
+                </a>:
+                <a href="https://github.com/OSU-JusticeTech/case_collector/blob/main/apps/nextgen/tasks.py" target="_blank" rel="noopener noreferrer">PDF scraping tasks</a>
+                and the
+                <a href="https://github.com/OSU-JusticeTech/case_collector/blob/main/apps/nextgen/management/commands/nextgen.py" target="_blank" rel="noopener noreferrer">nextgen management command</a>.
+            </li>
+            <li>
+                <a href="https://github.com/OSU-JusticeTech/case_collector/blob/main/docker-compose.yml" target="_blank" rel="noopener noreferrer">
+                    Docker Compose configuration
+                </a>
+                shows how application and scraper services are configured to run.
+            </li>
+        </ul>
+    </section>
+
+    <section class="report-section" id="website">
+        <h2>Website backend and pages</h2>
+        <p>
+            The site is built with Django. Its page templates and front-end assets live in the
+            <code>apps/cases</code> application; its views provide the website and read-only data
+            endpoints.
+        </p>
+        <ul>
+            <li>
+                <a href="https://github.com/OSU-JusticeTech/case_collector/tree/main/apps/cases/templates/cases" target="_blank" rel="noopener noreferrer">
+                    Website page templates
+                </a>,
+                including this <code>code.html</code> page.
+            </li>
+            <li>
+                <a href="https://github.com/OSU-JusticeTech/case_collector/tree/main/apps/cases/static/cases" target="_blank" rel="noopener noreferrer">
+                    Website stylesheets, scripts, and static data
+                </a>.
+            </li>
+            <li>
+                <a href="https://github.com/OSU-JusticeTech/case_collector/blob/main/apps/cases/views.py" target="_blank" rel="noopener noreferrer">
+                    Django views and data endpoints
+                </a>
+                and
+                <a href="https://github.com/OSU-JusticeTech/case_collector/blob/main/apps/cases/urls.py" target="_blank" rel="noopener noreferrer">
+                    application URL routes
+                </a>.
+            </li>
+            <li>
+                <a href="https://github.com/OSU-JusticeTech/case_collector/blob/main/eviction_tool/urls.py" target="_blank" rel="noopener noreferrer">
+                    Project-wide URL configuration
+                </a>
+                connects the website and its Django applications.
+            </li>
+        </ul>
+    </section>
+
+    <section class="report-section" id="getting-started">
+        <h2>Getting the code</h2>
+        <p>
+            You can browse files directly on GitHub, choose <strong>Code → Download ZIP</strong> to
+            download the repository, or clone it with Git:
+        </p>
+        <p><code>git clone https://github.com/OSU-JusticeTech/case_collector.git</code></p>
+        <p>
+            Viewing the public source does not provide access to the live website’s server, database,
+            or production credentials. Running the scraper or deploying the application requires the
+            project’s dependencies and authorized environment configuration; see the repository README
+            for setup details.
+        </p>
+    </section>
+</main>
+
+<footer class="container">
+    <hr>
+    <small>Eviction Data Response Network at the Ohio State University · Franklin County, Ohio</small>
+</footer>
+
+</body>
+</html>

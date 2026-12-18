@@ -1,15 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-    <nav class="site-nav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About The Eviction Process</a>
-    <a href="current_work.html">Current Work</a>
-    <a href="news.html">News</a>
-    
-</nav>
-
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,18 +23,46 @@
         rel="stylesheet"
         href="../../static/cases/css/style.css"
     >
+    <link rel="stylesheet" href="../../static/cases/css/banner.css">
 </head>
 
-<body>
+<body class="has-guide">
+<nav class="site-nav">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About The Eviction Process</a>
+    <a href="current_work.html">EDRN Products</a>
+    <a href="code.html">Access to Code</a>
+    
+</nav>
 
-<header class="report-header" id="welcome">
+<nav class="section-guide" aria-label="Page sections">
+    <h3>On this page</h3>
+    <ul>
+        <li><a href="#welcome">Welcome</a></li>
+        <li><a href="#eviction-activity">Understanding Eviction Activity</a></li>
+        <li><a href="#activity-over-time">Eviction Activity Over Time</a></li>
+        <li><a href="#filings-vs-dismissals">Monthly Filings vs. Dismissals</a></li>
+        <li><a href="#geographic-distribution">Geographic Distribution</a></li>
+        <li><a href="#zip-code-distribution">Eviction Activity by ZIP Code</a></li>
+        <li><a href="#top-zip-codes">Top 20 ZIP Codes</a></li>
+        <li><a href="#zip-history">ZIP Code History by Month</a></li>
+        <li><a href="#rolling-trends">Rolling 12-Month Trends</a></li>
+    </ul>
+</nav>
+<header class="edrn-page-banner" id="welcome">
     <div class="container">
         <p class="eyebrow">FRANKLIN COUNTY, OHIO</p>
         <h1>Eviction Data Response Network at the Ohio State University</h1>
-        <p>
-            <p>
-             Welcome to the Eviction Data Response Network at the Ohio State University. 
-            </p>
+        <p class="edrn-banner-description">
+            Welcome to the Eviction Data Response Network at the Ohio State University.
+        </p>
+    </div>
+</header>
+
+<main class="report-header">
+
+    <section class="report-section" id="about-edrn">
+            <h3>About the Eviction Data Response Network</h3>
             <p>
              Evictions represent a critical social and economic crisis across the United States, highlighting a significant
              gap in affordable housing and a steady rise in housing instability. Central Ohio, and specifically Franklin County, 
@@ -59,94 +78,129 @@
              the frequency and location of filings. By centralizing these data efforts, the EDRN aims to address the current 
              lack of understanding regarding how specific policy interventions directly impact eviction rates and tenant outcomes.
             </p>
+            <h3>Acknowledgments</h3>
             <p>
             This work is based on a community service project started by Jeff Beihl of Beihl Consulting. That work
             can be accessed here:  <a href="https://www.evictionmonitor.org/">Eviction Monitor</a>.
+
+            The Team would also like to acknowledge the role of the New America Foundation in the formation of this project team. 
+            Our team participated in the  <a href="https://www.newamerica.org/insights/recapping-the-inaugural-cohort-of-the-eviction-data-response-network/">New America EDRN inaugural cohort</a> ,
+            a national network dedicated to improving local eviction data ecosystems. This partnership with New America was instrumental in 
+            connecting Mindy Yocum, Felix Englemann, and Karyn Kerdolff, sparking the interdisciplinary collaboration that powers this project today.
             </p>
+            <h3>Contact</h3>
             <p>
             Please contact CURA at cura@osu.edu with any questions about the eviction data, to subscribe, or to unsubscribe from updates.
             Learn more about the work of CURA ( <a href="https://cura.osu.edu/">CURA</a> ) and JusticeTech ( <a href="https://moritzlaw.osu.edu/faculty-research/justicetech-program">JusticeTech</a> ). 
             </p>
-            </div>
-</header>
+    </section>
 
-<nav class="section-guide" aria-label="Page sections">
-    <h3>On this page</h3>
-    <ul>
-        <li><a href="#welcome">Welcome</a></li>
-        <li><a href="#eviction-activity">Understanding Eviction Activity</a></li>
-        <li><a href="#activity-over-time">Eviction Activity Over Time</a></li>
-        <li><a href="#geographic-distribution">Geographic Distribution</a></li>
-        <li><a href="#zip-distribution">Eviction Activity by ZIP Code</a></li>
-        <li><a href="#top-zip-codes">Top 20 ZIP Codes</a></li>
-        <li><a href="#zip-history">ZIP Code History by Month</a></li>
-        <li><a href="#rolling-trends">Rolling 12-Month Trends</a></li>
-    </ul>
-</nav>
-
-</div>
-<section>
     <!-- Introduction -->
-    <section class="report-section" id="eviction-activity">
-        <h2>Understanding eviction activity</h2>
-        <p>
-            Explore historical eviction activity and its
-            geographic distribution across the county.
-        </p>
+        <!-- Eviction Activity -->
+        <section class="report-section" id="eviction-activity">
+            <span class="eyebrow">HISTORICAL DISTRIBUTION OF FILINGS</span>
+            <h2>Understanding eviction activity</h2>
 
-        <div class="statistics" id="activity-over-time">
-            <div>
-                <span id="total-filings">—</span>
-                <small>Total filings</small>
+            <p>
+                Explore historical eviction activity and its
+                geographic distribution across the county.
+            </p>
+
+            <!-- Summary Statistics -->
+            <div class="statistics" id="activity-over-time">
+
+                <div>
+                    <span id="total-filings">—</span>
+                    <small>Total filings</small>
+                </div>
+
+                <div>
+                    <span id="total-writs">—</span>
+                    <small>Writs issued</small>
+                </div>
+
+                <div>
+                    <span id="total-setouts">—</span>
+                    <small>Completed setouts</small>
+                </div>
+
             </div>
 
-            <div>
-                <span id="total-writs">—</span>
-                <small>Writs issued</small>
+            <!-- Historical Chart -->
+            <h3>Eviction filings over time</h3>
+
+            <p>
+                Monthly eviction filings in Franklin County,
+                showing historical trends and recent activity.
+            </p>
+
+            <div class="chart-container" style="height: 400px;">
+                <canvas id="evictionHistoryChart"></canvas>
             </div>
+            <b>How to read this chart:</b>
+            <p>
+                The x-axis represents time, while the y-axis shows the number of eviction filings. All points, corresponding to each month, are connected with a line, allowing you to observe trends and fluctuations in eviction activity over the years.
+            </p>
+            <p style="font-style: italic;">
+                Hover over any point on the line to see the exact number of filings for that month.
+                </p>
+            <!-- Seasonal Comparison -->
+            <h3>Current year compared with historical patterns</h3>
 
-            <div>
-                <span id="total-setouts">—</span>
-                <small>Completed setouts</small>
-            </div>
-        </div>
-    </section>
+            <p>
+                Compare current-year eviction filings with
+                historical monthly filing patterns.
+            </p>
 
-
-    <!-- Historical activity -->
-    <section class="report-section" id="geographic-distribution">
-        <h2>Eviction activity over time</h2>
-
-        <p>
-            Franklin County Eviction Filings by Month
-        </p>
-
-        <div class="chart-container">
+            <div class="chart-container" style="height: 400px;">
                 <canvas id="casesFiledChart"></canvas>
-        </div>
+            </div>
+
+            <p id="evictionBaselineNote"></p>
+             <b>How to read this chart:</b>
+            <p>
+                The x-axis represents months in the year, while the y-axis shows the number of eviction filings. The darker red line is the current years filings, while the dashed gray lines is the historic median (see note below). The wider gray area represents the historic range including minimum, maximum, and median.
+            <p style="font-style: italic;">
+                Hover over any point on the line to see the exact number of filings and the historic median, minimum, and maximum for that month.
+                </p>
+
+            <section id="filings-vs-dismissals">
+                <span class="eyebrow">RATES OF DISMISALS</span>
+                <h3>Monthly filings vs. dismissals</h3>
+                <p>
+                    Compare the number of eviction cases filed with cases dismissed,
+                    grouped by their filing and disposition dates.
+                </p>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="filingsDismissalsChart"></canvas>
+                </div>
+            </section>
     </section>
-
-
     <!-- Geographic distribution -->
     <section class="report-section">
+        <span class="eyebrow">ZIP CODE MAPS</span>
         <h2>Geographic distribution</h2>
 
         <p>
             Explore the spatial distribution of eviction activity.
+        </p>
 
-            <div class="toolbar">
+        <div class="toolbar">
     <label for="mapyearSelect">Select year:</label>
     <select id="mapyearSelect">
         <option value="">Loading...</option>
     </select>
     <span id="status" class="loading"></span>
-</div>
 
-        </p>
-
-
+    </div>
 
         <div id="hex-map"></div>
+        <b>How to read this map:</b>
+        <p>
+        First select a year from the dropdown menu. The map will display the number of eviction filings in hexagonal area for that year. Darker shades indicate higher numbers of filings, while lighter shades indicate lower numbers. Click on any hexagon to see the exact number of filings, the share of that hexagons mapped cases for that particular year and its grid coordinates, this is helpful for year to year comparisons.
+        <p style="font-style: italic;">
+        Note that the hexagons are not aligned with any other geographic boundaries, such as ZIP codes or census tracts. They are simply a way to visualize the spatial distribution of eviction filings across the county.
+        </p>
     </section>
 
     <!-- ZIP code distribution -->
@@ -164,6 +218,9 @@
         </div>
 
         <div id="zip-map" aria-label="Map of eviction cases by ZIP code"></div>
+        <b>How to read this map:</b>
+        <p>
+        First select a year from the dropdown menu. The map will display the number of eviction filings within a zipcode for that year. Darker shades indicate higher numbers of filings, while lighter shades indicate lower numbers. Click on any zipcode to see the exact number of filings. 
     </section>
 
 
@@ -180,7 +237,7 @@
     <h2>ZIP Code History by Month</h2>
     <p>Explore monthly case counts for an individual ZIP code across all available years.</p>
 
-<div class="toolbar" id>
+<div class="toolbar">
     <label for="zip-filter">Select ZIP code</label>
     <select id="zip-filter">
         <option value="">Select a ZIP code</option>
@@ -211,6 +268,12 @@
 <div class="chart-container">
     <canvas id="zip-history-chart"></canvas>
 </div>
+             <b>How to read this chart:</b>
+            <p>
+                First use the drop down menu to select a ZIP code. Then the total number of cases, highest monthly cases, and average monthly cases will be updated and displayed. The x-axis represents time, while the y-axis shows the number of eviction filings. The chart is zoomable and is set to being in 2022. If you are interested in a different time period, use the zoom tool to select a different time period. The chart will update to show only the selected time period.S
+            <p style="font-style: italic;">
+                Hover over any point on the line to see the exact number of filings.
+                </p>
 
 </section>
 
@@ -401,10 +464,9 @@ async function initializeCharts() {
     try {
         await Promise.all([
             createCasesFiledChart(),
-            createRollingChart()
+            createRollingChart(),
+            createFilingsDismissalsChart()
         ]);
-
-        loadYears();
 
     } catch (error) {
         console.error("Error initializing charts:", error);
@@ -412,6 +474,7 @@ async function initializeCharts() {
 }
 
     Chart.register(ChartZoom);
+loadYears();
 initializeCharts();
 loadReport();
 

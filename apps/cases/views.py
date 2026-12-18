@@ -36,6 +36,23 @@ class DailyEventsViewSet(viewsets.ReadOnlyModelViewSet):
         return super().list(request, *args, **kwargs)
 
 
+class DismissalsByDateViewSet(viewsets.ViewSet):
+    """
+    Read-only endpoint for latest case dismissals grouped by disposition date.
+    """
+
+    @method_decorator(cache_page(60 * 60 * 12))
+    def list(self, request):
+        dismissals = (
+            LatestOverview.objects
+            .filter(date__isnull=False, code__icontains="DISMISS")
+            .values("date")
+            .annotate(dismissals=Count("pk"))
+            .order_by("date")
+        )
+        return Response(list(dismissals))
+
+
 
 class HexGridView(viewsets.ViewSet):
 

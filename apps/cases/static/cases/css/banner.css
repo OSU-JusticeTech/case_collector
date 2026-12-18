@@ -1,0 +1,153 @@
+/* Shared site chrome: nav, page banner, and centered content column.
+   Load after style.css. */
+
+:root {
+    --edrn-column: 1200px;
+}
+
+/* Site navigation */
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 12px 24px;
+    background: #eff1f2;
+    border-bottom: 1px solid #dce0e3;
+}
+
+.site-nav a {
+    margin-right: 0;
+}
+
+.site-nav a[aria-current="page"] {
+    color: #70071c;
+    text-decoration: underline;
+}
+
+/* Page banner */
+
+.edrn-page-banner {
+    width: 100%;
+    padding: 65px 24px 70px;
+    background: #eff1f2;
+    border-bottom: 6px solid #ba0c2f;
+    color: #000;
+}
+
+body .edrn-page-banner .container {
+    width: 100%;
+    max-width: var(--edrn-column);
+    margin: 0 auto;
+    padding: 0;
+}
+
+.edrn-page-banner .eyebrow {
+    margin: 0 0 18px;
+    color: #ba0c2f;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.edrn-page-banner h1 {
+    max-width: 750px;
+    margin: 0 0 24px;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000;
+}
+
+.edrn-banner-description {
+    max-width: 750px;
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #000;
+}
+
+.edrn-banner-description:last-child {
+    margin-bottom: 0;
+}
+
+/* Center report pages in the same 1200px column as the product page. */
+
+.has-guide main.report-header {
+    width: 100%;
+    max-width: var(--edrn-column);
+    margin: 0 auto;
+    padding: 0;
+}
+
+.has-guide main.report-header > header,
+.has-guide main.report-header > .report-section,
+.has-guide main.report-header .report-section,
+.has-guide main.report-header .eviction-process-section,
+.has-guide main.report-header #case-dispositions {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--edrn-column);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Keep report content gutters in step with the product page on smaller screens. */
+
+@media (max-width: 1199px) {
+    .has-guide .edrn-page-banner {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .has-guide main.report-header .report-section,
+    .has-guide main.report-header .eviction-process-section,
+    .has-guide main.report-header #case-dispositions {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media (max-width: 1709px) {
+    .section-guide {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .has-guide main.report-header .report-section,
+    .has-guide main.report-header .eviction-process-section,
+    .has-guide main.report-header #case-dispositions {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+@media (max-width: 550px) {
+    .site-nav {
+        padding: 12px 16px;
+        gap: 15px;
+    }
+
+    .edrn-page-banner {
+        padding-top: 40px;
+        padding-bottom: 45px;
+    }
+
+    .has-guide .edrn-page-banner {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .edrn-page-banner h1 {
+        font-size: 2.2rem;
+    }
+
+    .edrn-banner-description {
+        font-size: 1rem;
+    }
+}

@@ -1,0 +1,372 @@
+[
+  {
+    "code": "AGREED JUDGMENT",
+    "group": "AGREED JUDGMENT",
+    "count": 3681
+  },
+  {
+    "code": "AGREED JUDGMENT BOTH CAUSE OF ACTION",
+    "group": "AGREED JUDGMENT",
+    "count": 1909
+  },
+  {
+    "code": "AGREED JUDGMENT ENTRY/JUDGEMENT FOR THE PLANTIFF",
+    "group": "AGREED JUDGMENT",
+    "count": 1
+  },
+  {
+    "code": "BANKRUPTCY",
+    "group": "BANKRUPTCY",
+    "count": 1676
+  },
+  {
+    "code": "CASE DISMISSED",
+    "group": "CASE DISMISSED",
+    "count": 10
+  },
+  {
+    "code": "CASE HEARD BY JUDGE",
+    "group": "CASE HEARD",
+    "count": 10
+  },
+  {
+    "code": "CASE HEARD BY MAGISTRATE",
+    "group": "CASE HEARD",
+    "count": 351
+  },
+  {
+    "code": "ANSWER STRICKEN",
+    "group": "CLERICAL ACTION",
+    "count": 12
+  },
+  {
+    "code": "ASSIGNED IN ERROR",
+    "group": "CLERICAL ACTION",
+    "count": 10
+  },
+  {
+    "code": "CIVIL INDIVIDUAL ASSIGNMENT",
+    "group": "CLERICAL ACTION",
+    "count": 18
+  },
+  {
+    "code": "STIPULATION OF DISMISSAL",
+    "group": "CLERICAL ACTION",
+    "count": 20
+  },
+  {
+    "code": "CONTINUED",
+    "group": "CONTINUED",
+    "count": 1
+  },
+  {
+    "code": "CONTEMPT FOUND",
+    "group": "COURT ACTION",
+    "count": 1
+  },
+  {
+    "code": "COUNTERCLAIM EXCEEDS JURISDICTION",
+    "group": "COURT ACTION",
+    "count": 19
+  },
+  {
+    "code": "JUDGMENT HEARD BY MAGISTRATE",
+    "group": "COURT ACTION",
+    "count": 123443
+  },
+  {
+    "code": "JURY TRIAL",
+    "group": "COURT ACTION",
+    "count": 2
+  },
+  {
+    "code": "MOTION FOR RELIEF FROM JUDGMENT OVERRULED",
+    "group": "COURT ACTION",
+    "count": 70
+  },
+  {
+    "code": "MOTION FOR RELIEF FROM JUDGMENT SUSTAINED",
+    "group": "COURT ACTION",
+    "count": 17
+  },
+  {
+    "code": "OBJECTION OVERRULED",
+    "group": "COURT ACTION",
+    "count": 218
+  },
+  {
+    "code": "ORDER OF REFERENCE - ALLBRITAIN",
+    "group": "COURT ACTION",
+    "count": 6
+  },
+  {
+    "code": "ORDER OF REFERENCE ASKEW",
+    "group": "COURT ACTION",
+    "count": 8
+  },
+  {
+    "code": "ORDER OF REFERENCE LINDSEY",
+    "group": "COURT ACTION",
+    "count": 24
+  },
+  {
+    "code": "ORDER OF REFERENCE PAAT",
+    "group": "COURT ACTION",
+    "count": 22
+  },
+  {
+    "code": "STAY OF PROCEEDINGS ACTIVE DUTY (SSCRA)",
+    "group": "COURT ACTION",
+    "count": 3
+  },
+  {
+    "code": "COURT TRIAL",
+    "group": "COURT TRIAL",
+    "count": 125
+  },
+  {
+    "code": "COURT TRIAL  CASE DISMISSED",
+    "group": "COURT TRIAL",
+    "count": 2
+  },
+  {
+    "code": "COURT TRIAL HELD JDGM FOR DFT",
+    "group": "COURT TRIAL",
+    "count": 9
+  },
+  {
+    "code": "COURT TRIAL HELD JDGM FOR PTF",
+    "group": "COURT TRIAL",
+    "count": 270
+  },
+  {
+    "code": "DEFAULT JUDGMENT",
+    "group": "DEFAULT JUDGEMENTS",
+    "count": 5
+  },
+  {
+    "code": "DEFAULT JUDGMENT FOR DEFENDANT",
+    "group": "DEFAULT JUDGEMENTS",
+    "count": 1
+  },
+  {
+    "code": "DEFAULT JUDGMENT FOR PLAINTIFF",
+    "group": "DEFAULT JUDGEMENTS",
+    "count": 28
+  },
+  {
+    "code": "DEFAULT JUDGMENTS",
+    "group": "DEFAULT JUDGEMENTS",
+    "count": 12915
+  },
+  {
+    "code": "DISMISSAL",
+    "group": "DISMISSED",
+    "count": 47
+  },
+  {
+    "code": "DISMISSAL- ASSIGNED CASE",
+    "group": "DISMISSED",
+    "count": 364
+  },
+  {
+    "code": "DISMISSAL HEARD BY MAGISTRATE",
+    "group": "DISMISSED",
+    "count": 11122
+  },
+  {
+    "code": "DISMISSAL/LACK OF PROSECUTION",
+    "group": "DISMISSED",
+    "count": 171597
+  },
+  {
+    "code": "DISMISSED BY JUDGE",
+    "group": "DISMISSED",
+    "count": 517
+  },
+  {
+    "code": "DISMISSED BY PLAINTIFF",
+    "group": "DISMISSED",
+    "count": 33913
+  },
+  {
+    "code": "DISMISSED ENTRY TO FOLLOW",
+    "group": "DISMISSED",
+    "count": 27
+  },
+  {
+    "code": "DISMISSED IN COMPLIANCE",
+    "group": "DISMISSED",
+    "count": 1
+  },
+  {
+    "code": "DISMISSED LACK OF JURISDICTION",
+    "group": "DISMISSED",
+    "count": 5
+  },
+  {
+    "code": "DISMISSED NO DFT",
+    "group": "DISMISSED",
+    "count": 1
+  },
+  {
+    "code": "DISMISSED NO PTF",
+    "group": "DISMISSED",
+    "count": 13
+  },
+  {
+    "code": "DISMISSED WITH PREJUDICE",
+    "group": "DISMISSED",
+    "count": 622
+  },
+  {
+    "code": "DISMISSED WITHOUT PREJUDICE",
+    "group": "DISMISSED",
+    "count": 1520
+  },
+  {
+    "code": "DISMISSED; COSTS PAID",
+    "group": "DISMISSED",
+    "count": 4
+  },
+  {
+    "code": "JUDGMENT BY AGREEMENT",
+    "group": "JUDGMENT BY AGREEMENT",
+    "count": 528
+  },
+  {
+    "code": "JUDGMENT FOR DEFENDANT",
+    "group": "JUDGMENT FOR DEFENDANT",
+    "count": 31
+  },
+  {
+    "code": "JUDGMENT FOR DAMAGES",
+    "group": "JUDGMENT FOR PLAINTIFF",
+    "count": 2629
+  },
+  {
+    "code": "JUDGMENT FOR PLAINTIFF",
+    "group": "JUDGMENT FOR PLAINTIFF",
+    "count": 1274
+  },
+  {
+    "code": "JUDGMENT FOR THE PLAINTIFF",
+    "group": "JUDGMENT FOR PLAINTIFF",
+    "count": 69
+  },
+  {
+    "code": "NOTICE OF DISMISSAL FILED",
+    "group": "NOTICE OF DISMISSAL FILED",
+    "count": 132321
+  },
+  {
+    "code": "OTHER DISMISSAL FOR CIVIL CASES",
+    "group": "OTHER DISMISSAL",
+    "count": 462
+  },
+  {
+    "code": "OTHER DISMISSAL/LACK OF PROSECUTION",
+    "group": "OTHER DISMISSAL",
+    "count": 10225
+  },
+  {
+    "code": "OTHER TERMINATION - ADMIN JUDGE",
+    "group": "OTHER TERMINATION",
+    "count": 96810
+  },
+  {
+    "code": "OTHER TERMINATION FOR CIVIL CASES ONLY",
+    "group": "OTHER TERMINATION",
+    "count": 7500
+  },
+  {
+    "code": "OTHER TERMINATIONS",
+    "group": "OTHER TERMINATION",
+    "count": 2102
+  },
+  {
+    "code": "CASE SETTLED DAY OF TRIAL IN MEDIATION",
+    "group": "SETTLEMENT",
+    "count": 1
+  },
+  {
+    "code": "SETTLED ENTRY TO FOLLOW",
+    "group": "SETTLEMENT",
+    "count": 278
+  },
+  {
+    "code": "STAY PENDING ARBITRATION",
+    "group": "STAYED",
+    "count": 1
+  },
+  {
+    "code": "STAYED PENDING APPEAL",
+    "group": "STAYED",
+    "count": 3
+  },
+  {
+    "code": "TERMINATION FOR WANT OF PROSECUTION",
+    "group": "TERMINATION",
+    "count": 1
+  },
+  {
+    "code": "ATRANSFER",
+    "group": "TRANSFER",
+    "count": 38
+  },
+  {
+    "code": "CONSOLIDATION / JOINDER TRANSFER",
+    "group": "TRANSFER",
+    "count": 6
+  },
+  {
+    "code": "RECUSAL TRANSFER",
+    "group": "TRANSFER",
+    "count": 297
+  },
+  {
+    "code": "TRANSFER",
+    "group": "TRANSFER",
+    "count": 4292
+  },
+  {
+    "code": "TRANSFER FROM JUDGE TO MAGISTRATE",
+    "group": "TRANSFER",
+    "count": 42
+  },
+  {
+    "code": "TRANSFER TO COMMON PLEAS COURT",
+    "group": "TRANSFER",
+    "count": 130
+  },
+  {
+    "code": "TRANSFER TO COURT OF COMMON PLEAS - ADMIN JUDGE",
+    "group": "TRANSFER",
+    "count": 222
+  },
+  {
+    "code": "TRANSFER TO OTHER JURISDICTION - ADMIN JUDGE",
+    "group": "TRANSFER",
+    "count": 10
+  },
+  {
+    "code": "TRANSFERRED TO COMMON PLEAS",
+    "group": "TRANSFER",
+    "count": 1
+  },
+  {
+    "code": "UNDISPOSED",
+    "group": "UNDISPOSED",
+    "count": 96156
+  },
+  {
+    "code": "VOLUNTARY DISMISSAL",
+    "group": "VOLUNTARY DISMISSAL",
+    "count": 4
+  },
+  {
+    "code": "VOLUNTARY DISMISSAL BY PTF",
+    "group": "VOLUNTARY DISMISSAL",
+    "count": 113
+  }
+]

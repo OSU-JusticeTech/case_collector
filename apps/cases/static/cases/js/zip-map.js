@@ -20,21 +20,34 @@ function initializeZipMap(data) {
     zipMapData = data;
     select.replaceChildren();
 
-    if (!data.length) {
+    const currentYear = new Date().getFullYear();
+
+    const availableYears = data
+        .filter(yearData =>
+            yearData.year >= 2000 && yearData.year <= currentYear
+        )
+        .sort((a, b) => a.year - b.year);
+
+    if (!availableYears.length) {
         select.add(new Option("No data available", ""));
         select.disabled = true;
         status.textContent = "No ZIP code case data is available.";
         return;
     }
 
-    [...data]
-    .filter(yearData => yearData.year >= 2000 && yearData.year <= new Date().getFullYear())
-    .reverse()
-    .forEach(yearData => {
+    [...availableYears].reverse().forEach(yearData => {
         select.add(new Option(yearData.year, yearData.year));
     });
 
-    select.value = String(data[data.length - 1].year);
+    const currentYearIsAvailable = availableYears.some(
+        yearData => yearData.year === currentYear
+    );
+
+    const selectedYear = currentYearIsAvailable
+        ? currentYear
+        : availableYears[availableYears.length - 1].year;
+
+    select.value = String(selectedYear);
     select.disabled = false;
     select.addEventListener("change", renderZipMap);
 
@@ -46,16 +59,22 @@ function initializeZipMap(data) {
     }).addTo(zipMap);
 
     status.textContent = "Loading ZIP code boundaries...";
+
     fetch(ZIP_GEOJSON_URL)
         .then(response => {
             if (!response.ok) {
-                throw new Error(`Failed to load ZIP code boundaries: HTTP ${response.status}`);
+                throw new Error(
+                    `Failed to load ZIP code boundaries: HTTP ${response.status}`
+                );
             }
+
             return response.json();
         })
         .then(geojson => {
             if (!geojson || !Array.isArray(geojson.features)) {
-                throw new Error("ZIP code boundary data is not a valid GeoJSON feature collection.");
+                throw new Error(
+                    "ZIP code boundary data is not a valid GeoJSON feature collection."
+                );
             }
 
             zipGeoJson = geojson;
@@ -85,18 +104,26 @@ function renderZipMap() {
 
     zipLayer = L.geoJSON(zipGeoJson, {
         style: feature => {
-            const count = counts.get(normalizeZipCode(feature.properties["Zip Code"])) ?? 0;
+            const count =
+                counts.get(normalizeZipCode(feature.properties["Zip Code"])) ?? 0;
+
             const colorIndex = maxCount > 0 && count > 0
-                ? Math.min(ZIP_COLORS.length - 1, Math.ceil(count / maxCount * ZIP_COLORS.length) - 1)
+                ? Math.min(
+                    ZIP_COLORS.length - 1,
+                    Math.ceil(count / maxCount * ZIP_COLORS.length) - 1
+                )
                 : -1;
 
             return {
-                fillColor: colorIndex < 0 ? ZIP_NO_CASES_COLOR : ZIP_COLORS[colorIndex],
+                fillColor: colorIndex < 0
+                    ? ZIP_NO_CASES_COLOR
+                    : ZIP_COLORS[colorIndex],
                 fillOpacity: 0.8,
                 color: "#ba0c2f",
                 weight: 1
             };
         },
+
         onEachFeature: (feature, layer) => {
             const properties = feature.properties;
             const zipCode = properties["Zip Code"];
@@ -113,6 +140,7 @@ function renderZipMap() {
     }).addTo(zipMap);
 
     zipLegend = L.control({ position: "bottomright" });
+
     zipLegend.onAdd = () => {
         const container = L.DomUtil.create("div", "zip-map-legend");
         const title = document.createElement("div");
@@ -135,14 +163,19 @@ function renderZipMap() {
         high.textContent = maxCount.toLocaleString();
         labels.append(low, high);
         container.append(title, zeroCases, scale, labels);
+
         return container;
     };
+
     zipLegend.addTo(zipMap);
 
     if (zipLayer.getBounds().isValid()) {
         zipMap.fitBounds(zipLayer.getBounds());
     }
 
+    const totalCases = [...counts.values()]
+        .reduce((total, count) => total + count, 0);
+
     document.getElementById("zip-map-status").textContent =
-    	`${[...counts.values()].reduce((total, count) => total + count, 0).toLocaleString()} total cases in ${year}`;
+        `${totalCases.toLocaleString()} total cases in ${year}`;
 }
