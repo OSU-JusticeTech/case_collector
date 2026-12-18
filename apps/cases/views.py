@@ -64,7 +64,6 @@ class HexGridView(viewsets.ViewSet):
                 "url": reverse(
                     "cases:hexgrids-detail",
                     kwargs={"pk": year},
-                    request=request
                 ),
                 "format": "application/geo+json"
             }

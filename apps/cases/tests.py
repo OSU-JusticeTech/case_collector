@@ -5,7 +5,7 @@ from django.db.models import Count
 from django.test import SimpleTestCase, override_settings
 from rest_framework.test import APIRequestFactory
 
-from apps.cases.views import DismissalsByDateViewSet
+from apps.cases.views import DismissalsByDateViewSet, HexGridView
 
 
 @override_settings(CACHES={
@@ -38,3 +38,14 @@ class DismissalsByDateViewSetTests(SimpleTestCase):
         queryset.values.assert_called_once_with("date")
         queryset.annotate.assert_called_once_with(dismissals=Count("pk"))
         queryset.order_by.assert_called_once_with("date")
+
+
+class HexGridViewTests(SimpleTestCase):
+    def test_available_year_urls_are_relative_paths(self):
+        request = APIRequestFactory().get("/api/hexgrids/")
+
+        response = HexGridView.as_view({"get": "list"})(request)
+
+        urls = [item["url"] for item in response.data["results"]]
+        self.assertEqual(urls[0], "/api/hexgrids/2000/")
+        self.assertTrue(all(url.startswith("/api/") for url in urls))

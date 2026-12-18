@@ -1,5 +1,6 @@
 
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -21,9 +22,9 @@
 
     <link
         rel="stylesheet"
-        href="../../static/cases/css/style.css"
+        href="{% static 'cases/css/style.css' %}"
     >
-    <link rel="stylesheet" href="../../static/cases/css/banner.css">
+    <link rel="stylesheet" href="{% static 'cases/css/banner.css' %}">
 </head>
 
 <body class="has-guide">
@@ -439,10 +440,10 @@ window.showDetails = function(step){
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.2.0/dist/chartjs-plugin-zoom.min.js"></script>
 
 <!-- Application -->
-<script src="../../static/cases/js/file-charts.js"></script>
-<script src="../../static/cases/js/geo.js"></script>
-<script src="../../static/cases/js/zips.js"></script>
-<script src="../../static/cases/js/zip-map.js"></script>
+<script src="{% static 'cases/js/file-charts.js' %}"></script>
+<script src="{% static 'cases/js/geo.js' %}"></script>
+<script src="{% static 'cases/js/zips.js' %}"></script>
+<script src="{% static 'cases/js/zip-map.js' %}"></script>
 
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -20,9 +21,9 @@
 
     <link
         rel="stylesheet"
-        href="../../static/cases/css/style.css"
+        href="{% static 'cases/css/style.css' %}"
     >
-    <link rel="stylesheet" href="../../static/cases/css/banner.css">
+    <link rel="stylesheet" href="{% static 'cases/css/banner.css' %}">
 </head>
 
 <body class="has-guide">

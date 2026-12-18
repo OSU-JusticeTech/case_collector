@@ -1,5 +1,6 @@
 
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -21,10 +22,10 @@
 
     <link
         rel="stylesheet"
-        href="../../static/cases/css/style.css"
+        href="{% static 'cases/css/style.css' %}"
     >
-    <link rel="stylesheet" href="../../static/cases/css/banner.css">
-    <link rel="stylesheet" href="../../static/cases/css/eviction-dispositions.css">
+    <link rel="stylesheet" href="{% static 'cases/css/banner.css' %}">
+    <link rel="stylesheet" href="{% static 'cases/css/eviction-dispositions.css' %}">
 </head>
 
 <body class="has-guide">
@@ -233,7 +234,7 @@
 </section>
 
 
-<section class="report-section" id="case-dispositions" data-source="../../static/cases/data/eviction-dispositions.json">
+<section class="report-section" id="case-dispositions" data-source="{% static 'cases/data/eviction-dispositions.json' %}">
   <h2>What happens In Eviction Cases?</h2>
   <p>This diagram summarizes current or final disposition codes recorded by the Franklin County Clerk of Courts. Flow widths show the number of records assigned to each classification, not a sequence of court events.</p>
   <p><strong><span id="disp-total">720,186</span></strong> disposition records in the supplied snapshot.</p>
@@ -398,13 +399,13 @@ window.showDetails = function(step){
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.2.0/dist/chartjs-plugin-zoom.min.js"></script>
 
 <!-- Application -->
-<script src="../../static/cases/js/file-charts.js"></script>
-<script src="../../static/cases/js/geo.js"></script>
-<script src="../../static/cases/js/zips.js"></script>
-<script src="../../static/cases/js/zip-map.js"></script>
+<script src="{% static 'cases/js/file-charts.js' %}"></script>
+<script src="{% static 'cases/js/geo.js' %}"></script>
+<script src="{% static 'cases/js/zips.js' %}"></script>
+<script src="{% static 'cases/js/zip-map.js' %}"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
-<script src="../../static/cases/js/eviction-dispositions.js"></script>
+<script src="{% static 'cases/js/eviction-dispositions.js' %}"></script>
 
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';

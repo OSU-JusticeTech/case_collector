@@ -26,7 +26,7 @@ let dailyDismissalsPromise = null;
 function loadDailyEvents() {
     if (!dailyEventsPromise) {
         dailyEventsPromise = fetch(
-            "https://as-cura-server.asc.ohio-state.edu/api/daily-events/"
+            "/api/daily-events/"
         )
             .then(response => {
                 if (!response.ok) {
@@ -47,7 +47,7 @@ function loadDailyEvents() {
 function loadDailyDismissals() {
     if (!dailyDismissalsPromise) {
         dailyDismissalsPromise = fetch(
-            "https://as-cura-server.asc.ohio-state.edu/api/dismissals-by-date/"
+            "/api/dismissals-by-date/"
         )
             .then(response => {
                 if (!response.ok) {
