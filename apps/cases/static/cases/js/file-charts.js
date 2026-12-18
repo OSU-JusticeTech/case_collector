@@ -254,6 +254,8 @@ async function createRollingChart() {
                 tooltip: {
                     callbacks: {
                         afterBody: context => {
+                            if (context[0].datasetIndex !== 1) return "";
+
                             const index = context[0].dataIndex;
 
                             return `Year-over-year change: ${
