@@ -492,10 +492,11 @@ async function createFilingsDismissalsChart() {
 
     const allMonths = [...filingsByMonth.keys(), ...dismissalsByMonth.keys()];
     if (!allMonths.length) return;
-    const startMonth = Math.min(...allMonths.map(key => {
+    const firstAvailableMonth = Math.min(...allMonths.map(key => {
         const [year, month] = key.split("-").map(Number);
         return year * 12 + month - 1;
     }));
+    const startMonth = Math.max(2002 * 12, firstAvailableMonth);
     if (endMonth < startMonth) return;
 
     const labels = [];
@@ -519,20 +520,24 @@ async function createFilingsDismissalsChart() {
                     label: "Cases filed",
                     data: filingCounts,
                     borderColor: chartColors.primary,
-                    backgroundColor: chartColors.primary,
+                    backgroundColor: "rgba(186, 12, 47, 0.10)",
                     borderWidth: 2.5,
-                    pointRadius: 2,
-                    tension: 0.15,
+                    pointRadius: 1.5,
+                    pointHoverRadius: 5,
+                    fill: true,
+                    tension: 0.4,
                     spanGaps: false
                 },
                 {
                     label: "Cases dismissed",
                     data: dismissalCounts,
                     borderColor: "#4b6470",
-                    backgroundColor: "#4b6470",
+                    backgroundColor: "rgba(75, 100, 112, 0.10)",
                     borderWidth: 2.5,
-                    pointRadius: 2,
-                    tension: 0.15,
+                    pointRadius: 1.5,
+                    pointHoverRadius: 5,
+                    fill: true,
+                    tension: 0.4,
                     spanGaps: false
                 }
             ]
@@ -541,6 +546,27 @@ async function createFilingsDismissalsChart() {
             ...evictionBaseOptions(),
             plugins: {
                 ...evictionBaseOptions().plugins,
+                zoom: {
+                    limits: {
+                        x: {min: 0, max: labels.length - 1}
+                    },
+                    pan: {
+                        enabled: true,
+                        mode: "x",
+                        modifierKey: "shift"
+                    },
+                    zoom: {
+                        wheel: {enabled: true},
+                        pinch: {enabled: true},
+                        drag: {
+                            enabled: true,
+                            backgroundColor: "rgba(186, 12, 47, 0.15)",
+                            borderColor: "rgba(186, 12, 47, 0.6)",
+                            borderWidth: 1
+                        },
+                        mode: "x"
+                    }
+                },
                 tooltip: {
                     callbacks: {
                         label: ctx => `${ctx.dataset.label}: ${
@@ -565,4 +591,8 @@ async function createFilingsDismissalsChart() {
             }
         }
     });
+
+    document.getElementById("filings-dismissals-reset-zoom").onclick = () => {
+        evictionChartInstances.filingsDismissalsChart.resetZoom();
+    };
 }

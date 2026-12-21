@@ -192,3 +192,8 @@ GRAPH_MODELS = {
     "all_applications": False,
     "group_models": True,
 }
+
+try:
+    from .local_settings import *
+except ImportError:
+    pass

@@ -22,7 +22,7 @@
 
     <link
         rel="stylesheet"
-        href="{% static 'cases/css/style.css' %}"
+        href="{% static 'cases/css/style.css' %}?v=2"
     >
     <link rel="stylesheet" href="{% static 'cases/css/banner.css' %}">
 </head>
@@ -169,9 +169,16 @@
                 <span class="eyebrow">RATES OF DISMISALS</span>
                 <h3>Monthly filings vs. dismissals</h3>
                 <p>
-                    Compare the number of eviction cases filed with cases dismissed,
-                    grouped by their filing and disposition dates.
+                    Compare monthly filings and dismissals from 2002 onward. The
+                    shaded areas show the counts beneath each line. Scroll or
+                    pinch to zoom, drag to zoom into a range, or hold Shift and
+                    drag to pan. Use Reset Zoom to return to the full chart.
                 </p>
+                <div class="chart-toolbar">
+                    <button id="filings-dismissals-reset-zoom" type="button">
+                        ↺ Reset Zoom
+                    </button>
+                </div>
                 <div class="chart-container" style="height: 400px;">
                     <canvas id="filingsDismissalsChart"></canvas>
                 </div>
@@ -218,7 +225,11 @@
             <span id="zip-map-status" role="status" aria-live="polite"></span>
         </div>
 
-        <div id="zip-map" aria-label="Map of eviction cases by ZIP code"></div>
+        <div
+            id="zip-map"
+            data-geojson-url="{% static 'cases/ZipCodes_FC.geojson' %}"
+            aria-label="Map of eviction cases by ZIP code"
+        ></div>
         <b>How to read this map:</b>
         <p>
         First select a year from the dropdown menu. The map will display the number of eviction filings within a zipcode for that year. Darker shades indicate higher numbers of filings, while lighter shades indicate lower numbers. Click on any zipcode to see the exact number of filings. 

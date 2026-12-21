@@ -1,4 +1,3 @@
-const ZIP_GEOJSON_URL = "../../static/cases/ZipCodes_FC.geojson";
 const ZIP_COLORS = ["#dfe3e5", "#a7b1b7", "#ba0c2f", "#70071c", "#4a0513"];
 const ZIP_NO_CASES_COLOR = "#ffffff";
 
@@ -16,6 +15,7 @@ function normalizeZipCode(value) {
 function initializeZipMap(data) {
     const select = document.getElementById("zip-map-year");
     const status = document.getElementById("zip-map-status");
+    const geoJsonUrl = document.getElementById("zip-map").dataset.geojsonUrl;
 
     zipMapData = data;
     select.replaceChildren();
@@ -60,7 +60,7 @@ function initializeZipMap(data) {
 
     status.textContent = "Loading ZIP code boundaries...";
 
-    fetch(ZIP_GEOJSON_URL)
+    fetch(geoJsonUrl)
         .then(response => {
             if (!response.ok) {
                 throw new Error(

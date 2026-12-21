@@ -18,3 +18,5 @@ db/
 er.png
 
 scratch/
+
+local_settings.py

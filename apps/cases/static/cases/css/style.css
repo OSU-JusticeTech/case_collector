@@ -579,7 +579,8 @@ footer {
     margin-bottom: 10px;
 }
 
-#reset-zoom {
+#reset-zoom,
+#filings-dismissals-reset-zoom {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -598,7 +599,8 @@ footer {
     transition: background 0.2s ease;
 }
 
-#reset-zoom:hover {
+#reset-zoom:hover,
+#filings-dismissals-reset-zoom:hover {
     background: #70071c;
 }
 
