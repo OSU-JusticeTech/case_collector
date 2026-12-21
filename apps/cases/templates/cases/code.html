@@ -30,10 +30,10 @@
 
 <body class="has-guide">
     <nav class="site-nav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About The Eviction Process</a>
-    <a href="current_work.html">EDRN Products</a>
-    <a href="code.html" aria-current="page">Access to Code</a>
+    <a href="{% url 'cases:index' %}">Home</a>
+    <a href="{% url 'cases:about' %}">About The Eviction Process</a>
+    <a href="{% url 'cases:current_work' %}">EDRN Products</a>
+    <a href="{% url 'cases:code' %}" aria-current="page">Access to Code</a>
 </nav>
 
 <nav class="section-guide" aria-label="Page sections">

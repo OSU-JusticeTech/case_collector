@@ -6,7 +6,10 @@ from apps.cases.views import (
     DailyEventsViewSet,
     DismissalsByDateViewSet,
     HexGridView,
+    current_work,
     index,
+    about, 
+    code,
 )
 
 app_name = "cases"
@@ -19,5 +22,8 @@ router.register(r'zip-counts', CasesPerMonthByDefendantZipViewSet, basename='zip
 
 urlpatterns = [
     path('api/', include(router.urls)),
-    path("", index)
+    path("", index),
+    path("code/", code, name="code"),
+    path("about/", about, name="about"),
+    path("current-work/", current_work, name="current_work")
 ]

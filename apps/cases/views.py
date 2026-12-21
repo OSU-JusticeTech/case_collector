@@ -23,6 +23,12 @@ from apps.cases.serializers import DailyEventsSerializer
 
 def index(request):
     return render(request,"cases/index.html")
+def code(request):
+    return render(request,"cases/code.html")
+def about(request):
+    return render(request,"cases/about.html")
+def current_work(request):
+    return render(request,"cases/current_work.html")
 
 class DailyEventsViewSet(viewsets.ReadOnlyModelViewSet):
     """
