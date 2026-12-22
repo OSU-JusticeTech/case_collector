@@ -22,8 +22,8 @@ router.register(r'zip-counts', CasesPerMonthByDefendantZipViewSet, basename='zip
 
 urlpatterns = [
     path('api/', include(router.urls)),
-    path("", index),
+    path("", index, name="index"),
     path("code/", code, name="code"),
     path("about/", about, name="about"),
-    path("current-work/", current_work, name="current_work")
+    path("current-work/", current_work, name="current_work"),
 ]
